@@ -1,0 +1,37 @@
+[
+    {
+        "nombre": "Jalpan de Serra",
+        "estado": "Querétaro",
+        "prefijo": "JAL",
+        "lema": "Pueblo Mágico entre misiones, presa y sierra",
+        "imagen": null
+    },
+    {
+        "nombre": "Arroyo Seco",
+        "estado": "Querétaro",
+        "prefijo": "ARS",
+        "lema": "Guacamayas, ríos y la misión más pequeña",
+        "imagen": null
+    },
+    {
+        "nombre": "Landa de Matamoros",
+        "estado": "Querétaro",
+        "prefijo": "LAN",
+        "lema": "Dos misiones, café de altura y fósiles marinos",
+        "imagen": null
+    },
+    {
+        "nombre": "San Joaquín",
+        "estado": "Querétaro",
+        "prefijo": "SJO",
+        "lema": "La Catedral del Huapango, grutas y bosque",
+        "imagen": null
+    },
+    {
+        "nombre": "Pinal de Amoles",
+        "estado": "Querétaro",
+        "prefijo": "PIN",
+        "lema": null,
+        "imagen": null
+    }
+]
