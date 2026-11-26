@@ -27,10 +27,16 @@ Incluye los municipios de **Jalpan de Serra**, **Arroyo Seco**, **Landa de Matam
 | Explorar | `/explorar` | Filtros por municipio y categoría, búsqueda, orden y mapa lateral. Ejemplo: `/explorar?m=JAL&cat=Natural&q=rio&orden=nombre` |
 | Municipio | `/municipio/JAL` | La vista de Explorar fija en un municipio |
 | Ficha | `/lugar/JAL-010` | Descripción, datos útiles, dirección, teléfono, horario, costo, calificación, mapa y lugares cercanos |
+| Mapa 3D | `/mapa` | Mapa con el relieve real de la sierra e imagen satelital. Filtros por categoría y municipio, búsqueda y "recorrido automático" que vuela de un lugar a otro. `/mapa?lugar=JAL-012` abre directo en un lugar |
+| Mis lugares | `/mis-lugares` | Los lugares que guardaste con ♡, con su propio mapa 3D. Se guardan en tu navegador, sin cuenta |
 | Acerca | `/acerca` | Objetivo, cómo está construido y avance del inventario por municipio |
 
-También tiene una página 404 amable, diseño responsive con menú ☰ en celular y la ruta `/api/salud`,
-que confirma la conexión con la base de datos.
+**Otros detalles:**
+- Animaciones: montañas en movimiento en la portada, contadores, secciones que aparecen al hacer scroll y efectos al pasar el mouse. Se desactivan si el sistema pide "reducir movimiento".
+- En cada ficha: botones **Guardar**, **Compartir** y **Cómo llegar** (Google Maps).
+- Página 404 amable, página de error y diseño responsive con menú ☰ en celular.
+- Ícono propio, imagen para compartir en redes (`/opengraph-image`), `sitemap.xml` y `robots.txt`.
+- La ruta `/api/salud` confirma la conexión con la base de datos.
 
 ## Tecnologías
 
@@ -39,7 +45,11 @@ que confirma la conexión con la base de datos.
 - **[MongoDB](https://www.mongodb.com)** con el driver oficial `mongodb`:
   - En producción: **MongoDB Atlas** (plan gratuito M0), conectado desde el Marketplace de Vercel.
   - En desarrollo: MongoDB instalado localmente.
-- **[Leaflet](https://leafletjs.com)** + **OpenStreetMap** para los mapas.
+- **[Leaflet](https://leafletjs.com)** + **OpenStreetMap** para los mapas 2D.
+- **[MapLibre GL](https://maplibre.org)** para el mapa 3D, con:
+  - Relieve de los [Terrain Tiles públicos de AWS](https://registry.opendata.aws/terrain-tiles/).
+  - Imagen satelital de Esri.
+  - Su *worker* se copia a `public/maplibre/` con `scripts/copiar-worker-mapa.js`, que corre automáticamente después de `npm install`.
 - **CSS propio**, con las tipografías Fraunces e Inter (`next/font`).
 - **[Vercel](https://vercel.com)** para publicar. Cada `git push` a `main` vuelve a desplegar el sitio.
 

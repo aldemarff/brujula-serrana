@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Mapa from "@/components/Mapa";
 import Tarjeta from "@/components/Tarjeta";
+import AccionesLugar from "@/components/AccionesLugar";
 import { estiloCategoria, TEXTO_PRECISION } from "@/lib/categorias";
 import { getLugar, getLugares, getMunicipios, nombresMunicipio, puntosMapa, tieneCoordenadas } from "@/lib/datos";
 
@@ -89,6 +90,14 @@ async function Ficha({ params }) {
           {lugar.por_verificar ? (
             <p className="aviso">⚠️ Parte de esta información está pendiente de verificar en campo.</p>
           ) : null}
+          <AccionesLugar
+            codigo={lugar.codigo}
+            nombre={lugar.nombre}
+            municipio={municipio}
+            lat={lugar.latitud}
+            lng={lugar.longitud}
+            usarCoords={["exacta", "aproximada"].includes(lugar.precision_coord)}
+          />
         </div>
       </section>
 
@@ -166,6 +175,9 @@ async function Ficha({ params }) {
                 {TEXTO_PRECISION[lugar.precision_coord] ?? ""}
                 {lugar.fuente_coord ? ` · ${lugar.fuente_coord}` : ""}
               </p>
+              <Link className="boton boton-sec" href={`/mapa?lugar=${encodeURIComponent(lugar.codigo)}`}>
+                ⛰️ Ver en el mapa 3D
+              </Link>
             </div>
           )}
           <p className="codigo-ficha">

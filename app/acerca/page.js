@@ -43,7 +43,7 @@ export default async function Acerca() {
         </div>
       </section>
 
-      <section className="contenedor seccion texto-proyecto">
+      <section className="contenedor seccion texto-proyecto" data-aparecer>
         <h2>Objetivo</h2>
         <p>
           Reunir en una sola plataforma web los atractivos naturales, misiones, hospedaje, restaurantes, prestadores de
@@ -57,8 +57,9 @@ export default async function Acerca() {
             Cada lugar tiene un código único (por ejemplo <b>JAL-010</b> o <b>SJO-007</b>).
           </li>
           <li>
-            <b>Sitio web:</b> Next.js (React) publicado en Vercel; estilos CSS propios; mapas con Leaflet y
-            OpenStreetMap.
+            <b>Sitio web:</b> Next.js (React) publicado en Vercel; estilos CSS propios con animaciones; mapas 2D con
+            Leaflet y OpenStreetMap, y un <Link href="/mapa">mapa 3D</Link> con MapLibre, imagen satelital y el
+            relieve real de la sierra.
           </li>
           <li>
             <b>Calidad de datos:</b> cada registro indica si está verificado y qué tan precisa es su ubicación (exacta,
@@ -67,7 +68,7 @@ export default async function Acerca() {
         </ul>
       </section>
 
-      <section className="contenedor seccion">
+      <section className="contenedor seccion" data-aparecer>
         <div className="seccion-titulo">
           <h2>Avance del inventario</h2>
           <p>
@@ -102,7 +103,7 @@ export default async function Acerca() {
         </div>
       </section>
 
-      <section className="contenedor seccion texto-proyecto">
+      <section className="contenedor seccion texto-proyecto" data-aparecer>
         <h2>Siguientes pasos</h2>
         <ul>
           <li>Verificar en campo horarios, costos y teléfonos de los lugares marcados “Por verificar”.</li>

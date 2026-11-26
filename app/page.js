@@ -1,6 +1,8 @@
 import Link from "next/link";
-import Mapa from "@/components/Mapa";
+import Mapa3D from "@/components/Mapa3D";
 import Tarjeta from "@/components/Tarjeta";
+import Contador from "@/components/Contador";
+import Montanas from "@/components/Montanas";
 import { CATEGORIAS, FONDOS_MUNICIPIO } from "@/lib/categorias";
 import {
   getLugares,
@@ -51,41 +53,47 @@ export default async function Inicio() {
   return (
     <>
       <section className="hero">
+        <Montanas />
         <div className="contenedor hero-in">
-          <p className="eyebrow">Querétaro · Reserva de la Biosfera</p>
-          <h1>
+          <p className="eyebrow entrada" style={{ "--d": "0ms" }}>
+            Querétaro · Reserva de la Biosfera
+          </p>
+          <h1 className="entrada" style={{ "--d": "120ms" }}>
             Descubre la <em>Sierra Gorda</em>
           </h1>
-          <p className="hero-sub">
+          <p className="hero-sub entrada" style={{ "--d": "240ms" }}>
             Misiones Patrimonio de la Humanidad, grutas, ríos turquesa y pueblos mágicos. Todo el inventario
             turístico en un solo lugar.
           </p>
-          <form className="buscador" action="/explorar" method="get" role="search">
+          <form className="buscador entrada" style={{ "--d": "360ms" }} action="/explorar" method="get" role="search">
             <input type="search" name="q" placeholder="Busca una misión, una cueva, un hotel…" aria-label="Buscar" />
             <button type="submit">Buscar</button>
           </form>
-          <div className="stats">
+          <div className="stats entrada" style={{ "--d": "480ms" }}>
             <div>
-              <strong>{lugares.length}</strong>
+              <Contador valor={lugares.length} />
               <span>lugares</span>
             </div>
             <div>
-              <strong>{municipiosActivos}</strong>
+              <Contador valor={municipiosActivos} />
               <span>municipios</span>
             </div>
             <div>
-              <strong>{verificados}</strong>
+              <Contador valor={verificados} />
               <span>verificados</span>
             </div>
             <div>
-              <strong>{enMapa}</strong>
+              <Contador valor={enMapa} />
               <span>en el mapa</span>
             </div>
           </div>
+          <Link href="/mapa" className="hero-mapa entrada" style={{ "--d": "600ms" }}>
+            <span aria-hidden="true">⛰️</span> Recorre la sierra en el mapa 3D →
+          </Link>
         </div>
       </section>
 
-      <section className="contenedor seccion">
+      <section className="contenedor seccion" data-aparecer>
         <div className="seccion-titulo">
           <h2>Municipios</h2>
           <p>Elige por dónde empezar</p>
@@ -138,7 +146,7 @@ export default async function Inicio() {
         </div>
       </section>
 
-      <section className="contenedor seccion">
+      <section className="contenedor seccion" data-aparecer>
         <div className="seccion-titulo">
           <h2>¿Qué quieres hacer?</h2>
         </div>
@@ -158,7 +166,7 @@ export default async function Inicio() {
         </div>
       </section>
 
-      <section className="contenedor seccion">
+      <section className="contenedor seccion" data-aparecer>
         <div className="seccion-titulo">
           <h2>Imperdibles</h2>
           <Link href="/explorar">Ver todos →</Link>
@@ -170,12 +178,21 @@ export default async function Inicio() {
         </div>
       </section>
 
-      <section className="contenedor seccion">
+      <section className="contenedor seccion" data-aparecer>
         <div className="seccion-titulo">
-          <h2>Mapa de la región</h2>
-          <p>Solo lugares con coordenadas registradas</p>
+          <h2>La sierra en 3D</h2>
+          <Link href="/mapa">Abrir el mapa completo →</Link>
         </div>
-        <Mapa puntos={puntosMapa(lugares, nombres)} className="mapa mapa-grande" />
+        <div className="mapa3d-inicio">
+          <Mapa3D puntos={puntosMapa(lugares, nombres)} className="mapa3d" rotarAlInicio />
+          <Link href="/mapa" className="mapa3d-accion boton">
+            ⛰️ Explorar en 3D
+          </Link>
+        </div>
+        <p className="nota-mapa">
+          Relieve real del terreno. Arrastra para mover, clic derecho (o dos dedos) para girar e inclinar. Solo se
+          muestran los {enMapa} lugares con coordenadas registradas.
+        </p>
       </section>
     </>
   );

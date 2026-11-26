@@ -42,3 +42,6 @@ next-env.d.ts
 
 # zip original del proyecto
 *.zip
+
+# worker del mapa 3D (lo copia scripts/copiar-worker-mapa.js)
+/public/maplibre/

@@ -2,14 +2,18 @@ import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
 import Logo from "@/components/Logo";
 import MenuNav from "@/components/MenuNav";
+import AnimacionesScroll from "@/components/AnimacionesScroll";
 import { getLugares, getMunicipios } from "@/lib/datos";
 import { NOMBRE_SITIO, SUBTITULO_SITIO } from "@/lib/categorias";
+import { URL_SITIO } from "@/lib/sitio";
 
 // Tipografías: Fraunces para títulos e Inter para el texto.
 const fraunces = Fraunces({ subsets: ["latin"], axes: ["opsz"], variable: "--font-fraunces" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata = {
+  metadataBase: new URL(URL_SITIO),
+  openGraph: { type: "website", locale: "es_MX", siteName: NOMBRE_SITIO },
   title: { default: `${NOMBRE_SITIO} · Sierra Gorda de Querétaro`, template: `%s · ${NOMBRE_SITIO}` },
   description:
     "Inventario turístico de la Sierra Gorda de Querétaro: atractivos naturales, misiones, hospedaje, restaurantes, prestadores de servicios y rutas.",
@@ -41,6 +45,7 @@ export default async function RootLayout({ children }) {
             </p>
           </div>
         </footer>
+        <AnimacionesScroll />
       </body>
     </html>
   );

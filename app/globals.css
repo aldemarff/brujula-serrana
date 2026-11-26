@@ -155,13 +155,37 @@ h1,h2,h3{font-family:var(--serif);color:var(--tierra);line-height:1.15;margin:0 
   .explorar-mapa,.ficha-lateral{position:static}
   .explorar-mapa{order:-1}.mapa{height:300px}
 }
-/* El nombre "Brújula Serrana" es más largo que el original, así que el menú ☰ aparece antes */
-@media (max-width:1100px){
+/* Menú: grupo "Municipios" desplegable y contador de "Mis lugares" */
+.nav-grupo{position:relative}
+.nav-grupo-btn{background:none;border:0;font:inherit;font-size:.92rem;font-weight:500;color:var(--texto);cursor:pointer;padding:0}
+.nav-grupo-btn:hover,.nav-grupo.actual .nav-grupo-btn{color:var(--ocre)}
+.nav-sub{position:absolute;top:calc(100% + 14px);left:50%;translate:-50% 0;background:#fff;border:1px solid var(--linea);border-radius:14px;
+  box-shadow:0 14px 34px rgba(43,33,24,.14);padding:.5rem;min-width:240px;display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility .2s}
+.nav-sub::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
+.nav-grupo:hover .nav-sub,.nav-grupo:focus-within .nav-sub{opacity:1;visibility:visible;transform:none}
+.nav-sub a{padding:.55rem .7rem;border-radius:9px;display:flex;gap:.6rem;align-items:center}
+.nav-sub a:hover{background:var(--crema)}
+.nav-sub-pref{font-family:var(--serif);font-weight:800;font-size:.75rem;color:var(--ocre);width:2.4rem}
+.nav-favs{display:inline-flex;align-items:center;gap:.35rem}
+.nav-favs>span:first-child{color:var(--ocre)}
+.nav-favs-num{background:var(--ocre);color:#fff;font-size:.7rem;font-weight:700;border-radius:999px;min-width:1.2rem;height:1.2rem;
+  display:grid;place-items:center;padding:0 .3rem;animation:latido .4s ease}
+@keyframes latido{50%{transform:scale(1.35)}}
+@media (max-width:1100px) and (min-width:961px){.nav-favs-texto{display:none}}
+
+@media (max-width:960px){
   .menu-btn{display:block}
-  .nav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--crema);flex-direction:column;padding:1rem;border-bottom:1px solid var(--linea);box-shadow:0 8px 16px rgba(43,33,24,.08)}
+  .nav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--crema);flex-direction:column;align-items:flex-start;
+    padding:1rem 4%;border-bottom:1px solid var(--linea);box-shadow:0 8px 16px rgba(43,33,24,.08);max-height:calc(100dvh - 64px);overflow:auto}
   .nav a{padding:.35rem 0}
-  .menu-abierto .nav{display:flex}
+  .menu-abierto .nav{display:flex;animation:bajar .25s ease}
+  .nav-grupo-btn{pointer-events:none;color:var(--suave);font-size:.8rem;text-transform:uppercase;letter-spacing:.1em}
+  .nav-grupo-btn span{display:none}
+  .nav-sub{position:static;opacity:1;visibility:visible;transform:none;translate:none;box-shadow:none;border:0;background:none;padding:.2rem 0 .4rem;min-width:0}
+  .nav-sub a{padding:.35rem 0}
 }
+@keyframes bajar{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 .logo,.nav a{white-space:nowrap}
 @media (max-width:760px){
   .hero{padding:3.5rem 0 3rem}
@@ -213,4 +237,161 @@ h1,h2,h3{font-family:var(--serif);color:var(--tierra);line-height:1.15;margin:0 
 .no-encontrado p{color:var(--suave);max-width:46ch;margin:.6rem auto 1.4rem}
 .no-encontrado .boton{display:inline-block;padding:.75rem 1.4rem}
 .proximamente-chip{display:inline-block;background:rgba(255,255,255,.2);border-radius:999px;padding:.1rem .6rem;font-size:.8rem}
+
+/* ===== Animaciones ===== */
+/* Entrada de la portada: cada pieza sube y aparece con un pequeño retraso (--d) */
+.entrada{animation:subir .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0ms)}
+@keyframes subir{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* Aparecer al hacer scroll (solo si hay JavaScript: la clase la pone AnimacionesScroll) */
+.con-animaciones [data-aparecer]{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.con-animaciones [data-aparecer].visible{opacity:1;transform:none}
+/* Las tarjetas dentro de una sección aparecen en cascada */
+.con-animaciones [data-aparecer] :is(.grid-tarjetas,.grid-municipios,.cats,.avance)>*{opacity:0;transform:translateY(18px);
+  transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.con-animaciones [data-aparecer].visible :is(.grid-tarjetas,.grid-municipios,.cats,.avance)>*{opacity:1;transform:none}
+[data-aparecer] :is(.grid-tarjetas,.grid-municipios,.cats,.avance)>:nth-child(2){transition-delay:70ms!important}
+[data-aparecer] :is(.grid-tarjetas,.grid-municipios,.cats,.avance)>:nth-child(3){transition-delay:140ms!important}
+[data-aparecer] :is(.grid-tarjetas,.grid-municipios,.cats,.avance)>:nth-child(4){transition-delay:210ms!important}
+[data-aparecer] :is(.grid-tarjetas,.grid-municipios,.cats,.avance)>:nth-child(5){transition-delay:280ms!important}
+[data-aparecer] :is(.grid-tarjetas,.grid-municipios,.cats,.avance)>:nth-child(6){transition-delay:350ms!important}
+[data-aparecer] :is(.grid-tarjetas,.grid-municipios,.cats,.avance)>:nth-child(n+7){transition-delay:420ms!important}
+/* Después de aparecer, el hover vuelve a ser rápido */
+.tarjeta,.muni,.cat{will-change:transform}
+
+/* Barra superior con sombra al bajar */
+.barra{transition:box-shadow .3s,background .3s}
+.barra.con-sombra{box-shadow:0 6px 20px rgba(43,33,24,.08)}
+
+/* Portada con montañas en capas */
+.hero{padding-bottom:7rem}
+.hero::after{z-index:3}
+.montanas{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.montanas .capa{position:absolute;left:-5%;width:110%;bottom:0;height:62%}
+.capa-3{fill:#1f3a35;opacity:.55;animation:deriva 38s ease-in-out infinite alternate}
+.capa-2{fill:#2b2a1d;opacity:.6;height:48%!important;animation:deriva 28s ease-in-out infinite alternate-reverse}
+.capa-1{fill:#211910;opacity:.7;height:34%!important;animation:deriva 20s ease-in-out infinite alternate}
+@keyframes deriva{from{transform:translateX(-2.5%)}to{transform:translateX(2.5%)}}
+.sol{position:absolute;right:14%;top:16%;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,#f8d9a6 0%,rgba(242,196,141,.55) 35%,transparent 70%);animation:respirar 7s ease-in-out infinite}
+@keyframes respirar{50%{transform:scale(1.12);opacity:.8}}
+.aves{position:absolute;right:24%;top:24%;width:120px;fill:none;stroke:#f2dfc0;stroke-width:1.6;stroke-linecap:round;opacity:.7;
+  animation:volar 22s linear infinite}
+@keyframes volar{from{transform:translate(160px,20px)}to{transform:translate(-520px,-40px)}}
+.hero-in{z-index:2}
+.hero-mapa{display:inline-flex;gap:.5rem;align-items:center;color:#f2dfc0;text-decoration:none;font-weight:600;
+  border:1px solid rgba(242,223,192,.35);padding:.55rem 1rem;border-radius:999px;backdrop-filter:blur(6px);
+  background:rgba(255,255,255,.06);transition:background .25s,transform .25s}
+.hero-mapa:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+
+/* Tarjetas más vivas */
+.tarjeta-img{overflow:hidden}
+.tarjeta-img img,.tarjeta-img .sin-foto{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tarjeta:hover .tarjeta-img img,.tarjeta:hover .sin-foto{transform:scale(1.12)}
+.tarjeta-img.sierra::before,.tarjeta-img.sierra::after{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.tarjeta:hover .tarjeta-img.sierra::before{transform:translateX(-4%) scaleX(1.08)}
+.tarjeta:hover .tarjeta-img.sierra::after{transform:translateX(3%) scaleX(1.08)}
+.tarjeta h3{transition:color .2s}
+.tarjeta:hover h3{color:var(--cat)}
+.muni .sierra-capa::before,.muni .sierra-capa::after{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.muni:hover .sierra-capa::before{transform:translateY(-6%)}
+.muni:hover .sierra-capa::after{transform:translateY(-3%)}
+.muni-prefijo{transition:opacity .3s,transform .5s}
+.muni:hover .muni-prefijo{opacity:.4;transform:translateY(-4px)}
+.cat{transition:border-color .2s,color .2s,transform .2s,box-shadow .2s}
+.cat:hover{transform:translateY(-2px);box-shadow:var(--sombra)}
+.cat-ico{transition:transform .3s}
+.cat:hover .cat-ico{transform:scale(1.25) rotate(-8deg)}
+.boton{transition:background .2s,transform .2s}
+.boton:hover{transform:translateY(-1px)}
+
+/* Acciones de la ficha */
+.acciones-lugar{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem;align-items:center}
+.accion{display:inline-flex;align-items:center;gap:.45rem;font:inherit;font-size:.88rem;font-weight:600;color:#fff;text-decoration:none;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);padding:.5rem .95rem;border-radius:999px;cursor:pointer;
+  backdrop-filter:blur(6px);transition:background .2s,transform .2s}
+.accion:hover{background:rgba(255,255,255,.22);transform:translateY(-1px)}
+.accion.activa{background:#fff;color:var(--ocre)}
+.accion.activa .accion-ico{animation:latido .45s ease}
+.accion-ico{font-size:1rem;line-height:1}
+.accion-aviso{font-size:.85rem;opacity:.9}
+
+/* Mis lugares */
+.vacio-grande{padding:3rem 1.5rem}
+.vacio-grande h2{margin:.2rem 0 .5rem}
+.vacio-grande p{max-width:44ch;margin:0 auto 1.2rem}
+.vacio-grande .boton{display:inline-block;padding:.7rem 1.4rem}
+.vacio-ico{font-size:3rem;color:var(--ocre);margin:0!important}
+.mapa3d-mis{height:380px;margin-bottom:1.4rem}
+.mis-tarjeta{position:relative;display:flex}
+.mis-tarjeta .tarjeta{flex:1}
+.quitar{position:absolute;top:.6rem;right:.6rem;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.92);
+  color:var(--tierra);cursor:pointer;box-shadow:var(--sombra);font-size:.85rem;transition:transform .2s,background .2s}
+.quitar:hover{transform:scale(1.1);background:#fff;color:#c0392b}
+.boton-texto{background:none;border:0;font:inherit;font-size:.88rem;color:var(--suave);cursor:pointer;text-decoration:underline}
+.boton-texto:hover{color:#c0392b}
+
+/* Mapa 3D en la portada */
+.mapa3d-inicio{position:relative}
+.mapa3d-inicio .mapa3d{height:500px}
+.mapa3d-inicio .mapa3d-accion{display:inline-block;position:absolute;left:1rem;bottom:2.6rem;z-index:3;margin:0;padding:.65rem 1.1rem;
+  box-shadow:0 8px 20px rgba(0,0,0,.25)}
+
+/* ===== Mapa 3D ===== */
+.mapa3d{position:relative;border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra);background:#2b2118;height:520px;isolation:isolate}
+.mapa3d .mapa3d-lienzo{position:absolute;inset:0} /* más específico que .maplibregl-map{position:relative} */
+.mapa3d-cargando{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#f2dfc0;z-index:2;
+  background:radial-gradient(ellipse at 50% 60%,#3f5a3a,#2b2118 70%);transition:opacity .6s}
+.mapa3d-cargando p{margin:.4rem 0 0;font-size:.9rem;opacity:.85}
+.brujula-gira{font-size:2.6rem;display:inline-block;animation:girar 2.4s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes girar{0%{transform:rotate(-30deg)}50%{transform:rotate(200deg)}100%{transform:rotate(330deg)}}
+.pin3d{width:34px;height:34px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--cat);border:2px solid #fff;
+  box-shadow:0 4px 10px rgba(0,0,0,.35);cursor:pointer;display:grid;place-items:center;font-size:15px;line-height:1;padding:0;
+  animation:caer .7s cubic-bezier(.2,1.4,.4,1) both;transition:transform .2s}
+.pin3d span{transform:rotate(45deg)}
+.pin3d:hover,.pin3d:focus-visible{transform:rotate(-45deg) scale(1.25);outline:none}
+.pin3d-envoltura:hover{z-index:5}
+@keyframes caer{from{opacity:0;translate:0 -40px}to{opacity:1;translate:0 0}}
+.popup3d{display:flex;flex-direction:column;gap:.15rem;font-family:var(--sans)}
+.popup3d-cat{color:var(--cat);font-size:.72rem;font-weight:600}
+.popup3d strong{font-family:var(--serif);font-size:1.05rem;color:var(--tierra);line-height:1.2}
+.popup3d small{color:var(--suave)}
+.popup3d a{color:var(--ocre);font-weight:600;text-decoration:none;margin-top:.3rem}
+.maplibregl-popup-content{border-radius:12px;padding:.8rem 1rem;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.mapa3d-accion{position:absolute;left:1rem;bottom:2.4rem;z-index:3}
+
+/* Página /mapa */
+.mapa-pagina{display:grid;grid-template-columns:360px 1fr;height:calc(100dvh - 64px);min-height:560px}
+.mapa-panel{overflow-y:auto;padding:1.4rem;border-right:1px solid var(--linea);display:flex;flex-direction:column;gap:.9rem;background:var(--crema)}
+.mapa-panel-cabeza h1{font-size:2rem;margin:0}
+.mapa-panel-cabeza p{margin:.2rem 0 0;color:var(--suave);font-size:.9rem}
+.mapa-buscar,.mapa-select{font:inherit;padding:.65rem .9rem;border-radius:10px;border:1px solid var(--linea);background:#fff;color:var(--texto);width:100%}
+.mapa-chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.mapa-chips .chip{cursor:pointer;font:inherit;font-size:.82rem}
+.mapa-chips .chip:not(.activo){opacity:.65}
+.mapa-controles{display:flex;flex-wrap:wrap;gap:.5rem}
+.segmentado{display:inline-flex;background:#fff;border:1px solid var(--linea);border-radius:999px;padding:3px}
+.segmentado button{border:0;background:none;font:inherit;font-size:.82rem;padding:.35rem .75rem;border-radius:999px;cursor:pointer;color:var(--texto)}
+.segmentado button[aria-pressed="true"]{background:var(--tierra);color:#fff}
+.boton-recorrido{border:0;font:inherit;font-size:.85rem;font-weight:600;padding:.5rem 1rem;border-radius:999px;cursor:pointer;
+  background:var(--turquesa);color:#fff;transition:background .2s,transform .2s}
+.boton-recorrido:hover{transform:translateY(-1px)}
+.boton-recorrido.activo{background:var(--ocre)}
+.boton-recorrido:disabled{opacity:.5;cursor:default}
+.mapa-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.35rem}
+.mapa-lista button{width:100%;display:flex;gap:.7rem;align-items:center;text-align:left;font:inherit;background:#fff;border:1px solid var(--linea);
+  border-left:4px solid var(--cat);border-radius:10px;padding:.55rem .7rem;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.mapa-lista button:hover{transform:translateX(3px);box-shadow:var(--sombra)}
+.mapa-lista button.activo{background:color-mix(in srgb,var(--cat) 10%,#fff);border-color:var(--cat)}
+.mapa-lista strong{display:block;font-size:.9rem;color:var(--tierra)}
+.mapa-lista small{color:var(--suave);font-size:.78rem}
+.mapa-lista-ico{font-size:1.2rem}
+.mapa-vacio{color:var(--suave);font-size:.9rem;padding:1rem;text-align:center}
+.mapa3d-pagina{height:100%;border-radius:0;box-shadow:none}
+@media (max-width:900px){
+  .mapa-pagina{grid-template-columns:1fr;height:auto}
+  .mapa3d-pagina{height:65vh;order:-1}
+  .mapa-panel{border-right:0;overflow:visible}
+}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
