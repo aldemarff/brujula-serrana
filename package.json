@@ -4,12 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/seed.js --si-cambio && next build",
     "start": "next start",
     "lint": "eslint",
-    "seed": "node --env-file=.env.local scripts/seed.js",
-    "seed:atlas": "node --env-file=.env.atlas scripts/seed.js"
-  },
+    "seed": "node --env-file=.env.local scripts/seed.js"  },
   "dependencies": {
     "leaflet": "^1.9.4",
     "mongodb": "^7.9.1",

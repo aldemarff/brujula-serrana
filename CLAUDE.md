@@ -16,7 +16,9 @@ y dile exactamente qué comando correr o qué botón presionar.
 - En serverless, reutilizar el cliente de Mongo (patrón de cliente global en `lib/mongodb.js`).
 - Next.js 16 con Cache Components: las lecturas están en `lib/datos.js` con `"use cache"` + `cacheLife("hours")`,
   y las páginas filtran en memoria. Las páginas se prerenderizan en el build, así que **`npm run build` necesita
-  `MONGODB_URI` con datos ya cargados** (en Vercel, cargar Atlas antes del primer deploy). Tras un nuevo seed, redeploy.
+  `MONGODB_URI` con datos ya cargados**. Por eso `npm run build` corre antes `node scripts/seed.js --si-cambio`, que carga
+  los JSON si la base está vacía o los conteos no coinciden (así Vercel llena Atlas solo; la URI de Atlas es "Sensitive"
+  y no se puede copiar desde el panel). Tras cambiar los datos, redeploy.
 - **Nombre del proyecto: Brújula Serrana** (elegido por el usuario el 2026-11-26). Úsalo en logo, títulos y README.
 
 ## Datos (carpeta `datos/`)

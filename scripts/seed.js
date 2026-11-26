@@ -1,6 +1,12 @@
 // Carga los datos de la carpeta datos/ en MongoDB.
 // Uso:  npm run seed      (lee MONGODB_URI de .env.local)
 // Cuidado: BORRA las colecciones "municipios" y "lugares" y las vuelve a crear.
+//
+// Modo automático:  node scripts/seed.js --si-cambio
+// Lo usa "npm run build" (también en Vercel). Solo recarga si la base está vacía o si
+// la cantidad de lugares/municipios no coincide con los JSON. Si no hay MONGODB_URI, no hace nada.
+
+const SOLO_SI_CAMBIO = process.argv.includes("--si-cambio");
 
 const path = require("node:path");
 const { MongoClient } = require("mongodb");
@@ -13,6 +19,10 @@ const DB_NAME = "sierra_gorda";
 async function main() {
   const uri = process.env.MONGODB_URI;
   if (!uri) {
+    if (SOLO_SI_CAMBIO) {
+      console.log("ℹ️  Sin MONGODB_URI en el entorno: se omite la carga automática de datos.");
+      return;
+    }
     console.error("❌ Falta MONGODB_URI. Corre: npm run seed  (usa .env.local)");
     process.exit(1);
   }
@@ -25,6 +35,18 @@ async function main() {
   try {
     await client.connect();
     const db = client.db(DB_NAME);
+
+    if (SOLO_SI_CAMBIO) {
+      const [nm, nl] = await Promise.all([
+        db.collection("municipios").countDocuments(),
+        db.collection("lugares").countDocuments(),
+      ]);
+      if (nm === municipios.length && nl === lugares.length) {
+        console.log(`✅ La base ya tiene ${nm} municipios y ${nl} lugares: no hace falta recargar.`);
+        return;
+      }
+      console.log(`La base tiene ${nm} municipios y ${nl} lugares; se recarga desde los JSON...`);
+    }
 
     // 1) Borrar lo que hubiera antes (si no existe la colección, no pasa nada).
     await db.collection("municipios").deleteMany({});
