@@ -159,7 +159,7 @@ export default function ExploradorMapa({ puntos, totalLugares, municipios }) {
           {visibles.length === 0 && <li className="mapa-vacio">Ningún lugar coincide con los filtros.</li>}
         </ul>
         <p className="nota-mapa">
-          ¿No ves un lugar? Muchos aún no tienen coordenadas. <Link href="/explorar">Ver todos en la lista →</Link>
+          ¿No ves un lugar? Algunos aún no tienen coordenadas, y muchos usan el centro de su localidad. <Link href="/explorar">Ver todos en la lista →</Link>
         </p>
       </aside>
 

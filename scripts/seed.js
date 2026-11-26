@@ -4,7 +4,8 @@
 //
 // Modo automático:  node scripts/seed.js --si-cambio
 // Lo usa "npm run build" (también en Vercel). Solo recarga si la base está vacía o si
-// la cantidad de lugares/municipios no coincide con los JSON. Si no hay MONGODB_URI, no hace nada.
+// la cantidad de lugares/municipios no coincide con los JSON, o si su contenido cambió
+// (compara una "huella" guardada en la colección meta). Si no hay MONGODB_URI, no hace nada.
 
 const SOLO_SI_CAMBIO = process.argv.includes("--si-cambio");
 
@@ -15,6 +16,12 @@ const municipios = require(path.join(__dirname, "..", "datos", "municipios.json"
 const lugares = require(path.join(__dirname, "..", "datos", "lugares.json"));
 
 const DB_NAME = "sierra_gorda";
+
+// "Huella" de los datos: si cambia cualquier letra de los JSON, cambia la huella y se recarga.
+const HUELLA = require("node:crypto")
+  .createHash("sha256")
+  .update(JSON.stringify({ municipios, lugares }))
+  .digest("hex");
 
 async function main() {
   const uri = process.env.MONGODB_URI;
@@ -37,15 +44,16 @@ async function main() {
     const db = client.db(DB_NAME);
 
     if (SOLO_SI_CAMBIO) {
-      const [nm, nl] = await Promise.all([
+      const [nm, nl, meta] = await Promise.all([
         db.collection("municipios").countDocuments(),
         db.collection("lugares").countDocuments(),
+        db.collection("meta").findOne({ _id: "datos" }),
       ]);
-      if (nm === municipios.length && nl === lugares.length) {
-        console.log(`✅ La base ya tiene ${nm} municipios y ${nl} lugares: no hace falta recargar.`);
+      if (nm === municipios.length && nl === lugares.length && meta?.huella === HUELLA) {
+        console.log(`✅ La base ya tiene ${nm} municipios y ${nl} lugares al día: no hace falta recargar.`);
         return;
       }
-      console.log(`La base tiene ${nm} municipios y ${nl} lugares; se recarga desde los JSON...`);
+      console.log(`La base tiene ${nm} municipios y ${nl} lugares, pero los JSON cambiaron; se recarga...`);
     }
 
     // 1) Borrar lo que hubiera antes (si no existe la colección, no pasa nada).
@@ -60,6 +68,9 @@ async function main() {
     await db.collection("municipios").createIndex({ prefijo: 1 }, { unique: true });
     await db.collection("lugares").createIndex({ codigo: 1 }, { unique: true });
     await db.collection("lugares").createIndex({ municipio: 1, categoria: 1 });
+
+    // 4) Guardar la huella para saber, en el siguiente build, si los datos cambiaron.
+    await db.collection("meta").updateOne({ _id: "datos" }, { $set: { huella: HUELLA, fecha: new Date() } }, { upsert: true });
 
     console.log(`✅ ${r1.insertedCount} municipios y ${r2.insertedCount} lugares cargados en "${DB_NAME}".`);
   } finally {

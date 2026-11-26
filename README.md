@@ -99,7 +99,7 @@ referencia/           Diseño aprobado (versión PHP y capturas)
 
 | Comando | Qué hace |
 |---|---|
-| `npm run build` | Revisa la base (`seed.js --si-cambio`): la carga si está vacía o si los conteos no coinciden con los JSON. Después genera la versión de producción |
+| `npm run build` | Revisa la base (`seed.js --si-cambio`): la carga si está vacía, si los conteos no coinciden o si cambió el contenido de los JSON. Después genera la versión de producción |
 | `npm run start` | Sirve la versión de producción ya construida |
 | `npm run lint` | Revisa el código en busca de errores comunes |
 
@@ -115,7 +115,8 @@ Para actualizar el sitio basta con hacer `git push` a la rama `main`.
 
 - Verificar en campo horarios, costos y teléfonos de los lugares marcados "Por verificar".
 - Tomar y registrar fotografías de cada lugar.
-- Afinar las coordenadas que hoy usan el centro de la localidad.
+- Afinar las coordenadas que hoy usan el centro de la localidad (tomadas de OpenStreetMap, Wikidata o GeoNames)
+  y ubicar los 16 lugares que aún no tienen un punto claro (rutas con varias comunidades o "todo el municipio").
 - Completar los restaurantes de Landa de Matamoros e iniciar Pinal de Amoles.
 
 ---
