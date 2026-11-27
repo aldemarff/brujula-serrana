@@ -41,6 +41,9 @@ export default function MenuNav({ municipios }) {
             ))}
           </div>
         </div>
+        <Link href="/rutas" aria-current={ruta.startsWith("/rutas") ? "page" : undefined}>
+          Rutas
+        </Link>
         <Link href="/mapa" aria-current={actual("/mapa")}>
           Mapa 3D
         </Link>

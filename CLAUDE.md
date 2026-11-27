@@ -22,6 +22,10 @@ y dile exactamente qué comando correr o qué botón presionar.
 - **Nombre del proyecto: Brújula Serrana** (elegido por el usuario el 2026-11-26). Úsalo en logo, títulos y README.
 
 ## Datos (carpeta `datos/`)
+- `rutas.json`: rutas sugeridas {id, nombre, resumen, modo (auto/pie), color, icono, paradas[{codigos}]} + campos calculados
+  por `node scripts/calcular-rutas.js` (OSRM): distancia_km, duracion_min, tramos, linea. Si cambias paradas, vuelve a correrlo.
+- Fotos: `lugares.fotos` = [{url, miniatura, ancho, alto, credito, licencia, pagina, fuente}] de Wikimedia Commons
+  (licencias libres, revisadas a mano). `municipios.imagen` + `imagen_credito`. No usar fotos de otro lugar.
 - `municipios.json`: 5 municipios {nombre, estado, prefijo (JAL, ARS, LAN, SJO, PIN), lema, imagen}.
 - `lugares.json`: 111 lugares. Campos: codigo (único, ej. JAL-010), municipio (prefijo), categoria
   (Natural, Misión, Hotelería, Restaurante, Prestador de servicios, Ruta turística, Otro), subcategoria,

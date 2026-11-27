@@ -5,8 +5,17 @@ import Mapa from "@/components/Mapa";
 import Tarjeta from "@/components/Tarjeta";
 import AccionesLugar from "@/components/AccionesLugar";
 import Galeria from "@/components/Galeria";
+import Clima from "@/components/Clima";
 import { estiloCategoria, TEXTO_PRECISION } from "@/lib/categorias";
-import { getLugar, getLugares, getMunicipios, nombresMunicipio, puntosMapa, tieneCoordenadas } from "@/lib/datos";
+import {
+  getLugar,
+  getLugares,
+  getMunicipios,
+  getRutas,
+  nombresMunicipio,
+  puntosMapa,
+  tieneCoordenadas,
+} from "@/lib/datos";
 import { distanciaKm } from "@/lib/mapa-utils";
 
 // /lugar/JAL-010 → ficha de un lugar.
@@ -64,12 +73,14 @@ const textoDistancia = (km) => (km < 0.3 ? "en la misma zona" : km < 10 ? `a ${k
 
 async function Ficha({ params }) {
   const { codigo } = await params;
-  const [lugar, lugares, municipios] = await Promise.all([
+  const [lugar, lugares, municipios, rutas] = await Promise.all([
     getLugar(decodeURIComponent(codigo).toUpperCase()),
     getLugares(),
     getMunicipios(),
+    getRutas(),
   ]);
   if (!lugar) notFound();
+  const enRutas = rutas.filter((r) => r.paradas.some((p) => p.codigos.includes(lugar.codigo)));
 
   const nombres = nombresMunicipio(municipios);
   const municipio = nombres[lugar.municipio] ?? lugar.municipio;
@@ -234,6 +245,25 @@ async function Ficha({ params }) {
               <Link className="boton boton-sec" href={`/mapa?lugar=${encodeURIComponent(lugar.codigo)}`}>
                 ⛰️ Ver en el mapa 3D
               </Link>
+            </div>
+          )}
+          {enRutas.length > 0 && (
+            <div className="caja">
+              <strong className="caja-titulo">Forma parte de</strong>
+              <ul className="otras-rutas">
+                {enRutas.map((r) => (
+                  <li key={r.id} style={{ "--c": r.color }}>
+                    <Link href={`/rutas/${r.id}`}>
+                      {r.icono} {r.nombre}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {tieneCoordenadas(lugar) && lugar.precision_coord !== "no_aplica" && (
+            <div className="caja">
+              <Clima lat={lugar.latitud} lng={lugar.longitud} />
             </div>
           )}
           <p className="codigo-ficha">

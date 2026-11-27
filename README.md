@@ -26,12 +26,14 @@ Incluye los municipios de **Jalpan de Serra**, **Arroyo Seco**, **Landa de Matam
 
 | Página | Dirección | Qué muestra |
 |---|---|---|
-| Inicio | `/` | Buscador, cifras generales, municipios, categorías, "Imperdibles" y mapa de la región |
+| Inicio | `/` | Buscador, cifras generales, municipios, categorías, "Imperdibles", rutas sugeridas y mapa 3D de la región |
 | Explorar | `/explorar` | Filtros por municipio y categoría, búsqueda, orden y mapa lateral. Ejemplo: `/explorar?m=JAL&cat=Natural&q=rio&orden=nombre` |
 | Municipio | `/municipio/JAL` | La vista de Explorar fija en un municipio |
-| Ficha | `/lugar/JAL-010` | Galería de fotos con visor a pantalla completa, descripción, datos útiles, dirección, teléfono, horario, costo, calificación, mapa, "También en el municipio" y "Cerca de aquí" (lugares más cercanos con su distancia) |
+| Ficha | `/lugar/JAL-010` | Galería de fotos con visor a pantalla completa, descripción, datos útiles, dirección, teléfono, horario, costo, calificación, mapa, clima en vivo, rutas de las que forma parte, "También en el municipio" y "Cerca de aquí" (lugares más cercanos con su distancia) |
+| Rutas | `/rutas` | 5 recorridos sugeridos (las cinco misiones, ríos de Arroyo Seco, Jalpan a pie, Landa y San Joaquín) en un mapa, más las rutas comunitarias de Jalpan |
+| Detalle de ruta | `/rutas/cinco-misiones` | Trazo real por carretera, paradas en orden con distancia y tiempo entre ellas, clima del punto de salida y botón para abrir la ruta en Google Maps |
 | Mapa 3D | `/mapa` | Mapa con el relieve real de la sierra e imagen satelital. Filtros por categoría y municipio, búsqueda y "recorrido automático" que vuela de un lugar a otro. `/mapa?lugar=JAL-012` abre directo en un lugar |
-| Mis lugares | `/mis-lugares` | Los lugares que guardaste con ♡, con su propio mapa 3D. Se guardan en tu navegador, sin cuenta |
+| Mis lugares | `/mis-lugares` | Los lugares que guardaste con ♡, con su propio mapa 3D y **"Mi ruta"**: los ordena del más cercano al siguiente y abre el recorrido en Google Maps. Se guardan en tu navegador, sin cuenta |
 | Acerca | `/acerca` | Objetivo, cómo está construido, avance del inventario por municipio y créditos de las fotos |
 
 **Otros detalles:**
@@ -53,19 +55,22 @@ Incluye los municipios de **Jalpan de Serra**, **Arroyo Seco**, **Landa de Matam
   - Relieve de los [Terrain Tiles públicos de AWS](https://registry.opendata.aws/terrain-tiles/).
   - Imagen satelital de Esri.
   - Su *worker* se copia a `public/maplibre/` con `scripts/copiar-worker-mapa.js`, que corre automáticamente después de `npm install`.
+- **[OSRM](https://project-osrm.org)** (calculador de rutas libre de OpenStreetMap) para el trazo, distancia y tiempo de las rutas. Se calculan una vez con `node scripts/calcular-rutas.js` y se guardan en `datos/rutas.json`.
+- **[Open-Meteo](https://open-meteo.com)** para el clima en vivo (gratis, sin clave).
 - **CSS propio**, con las tipografías Fraunces e Inter (`next/font`).
 - **[Vercel](https://vercel.com)** para publicar. Cada `git push` a `main` vuelve a desplegar el sitio.
 
 ## Estructura del proyecto
 
 ```
-app/                  Páginas (Inicio, Explorar, Municipio, Ficha, Acerca, 404) y estilos
+app/                  Páginas (Inicio, Explorar, Municipio, Ficha, Rutas, Mapa 3D, Mis lugares, Acerca, 404) y estilos
 components/           Piezas reutilizables: tarjeta, mapa, menú, logo, vista de Explorar
 lib/mongodb.js        Conexión a MongoDB (un solo cliente reutilizado)
 lib/datos.js          Lectura de datos con caché ("use cache")
 lib/categorias.js     Nombre del sitio, colores e íconos de las categorías
-scripts/seed.js       Carga datos/*.json en MongoDB
-datos/                municipios.json, lugares.json y la versión SQL original (referencia)
+scripts/seed.js       Carga datos/*.json en MongoDB (colecciones municipios, lugares y rutas)
+scripts/calcular-rutas.js  Calcula el trazo de cada ruta con OSRM (necesita internet)
+datos/                municipios.json, lugares.json, rutas.json y la versión SQL original (referencia)
 referencia/           Diseño aprobado (versión PHP y capturas)
 ```
 

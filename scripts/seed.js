@@ -14,13 +14,14 @@ const { MongoClient } = require("mongodb");
 
 const municipios = require(path.join(__dirname, "..", "datos", "municipios.json"));
 const lugares = require(path.join(__dirname, "..", "datos", "lugares.json"));
+const rutas = require(path.join(__dirname, "..", "datos", "rutas.json"));
 
 const DB_NAME = "sierra_gorda";
 
 // "Huella" de los datos: si cambia cualquier letra de los JSON, cambia la huella y se recarga.
 const HUELLA = require("node:crypto")
   .createHash("sha256")
-  .update(JSON.stringify({ municipios, lugares }))
+  .update(JSON.stringify({ municipios, lugares, rutas }))
   .digest("hex");
 
 async function main() {
@@ -59,10 +60,13 @@ async function main() {
     // 1) Borrar lo que hubiera antes (si no existe la colección, no pasa nada).
     await db.collection("municipios").deleteMany({});
     await db.collection("lugares").deleteMany({});
+    await db.collection("rutas").deleteMany({});
 
-    // 2) Insertar los datos de los JSON.
-    const r1 = await db.collection("municipios").insertMany(municipios);
-    const r2 = await db.collection("lugares").insertMany(lugares);
+    // 2) Insertar los datos de los JSON (copias, para no modificar los objetos originales).
+    const r1 = await db.collection("municipios").insertMany(municipios.map((m) => ({ ...m })));
+    const r2 = await db.collection("lugares").insertMany(lugares.map((l) => ({ ...l })));
+    const r3 = await db.collection("rutas").insertMany(rutas.map((r, orden) => ({ ...r, orden })));
+    await db.collection("rutas").createIndex({ id: 1 }, { unique: true });
 
     // 3) Índices: hacen las búsquedas más rápidas y evitan códigos repetidos.
     await db.collection("municipios").createIndex({ prefijo: 1 }, { unique: true });
@@ -72,7 +76,9 @@ async function main() {
     // 4) Guardar la huella para saber, en el siguiente build, si los datos cambiaron.
     await db.collection("meta").updateOne({ _id: "datos" }, { $set: { huella: HUELLA, fecha: new Date() } }, { upsert: true });
 
-    console.log(`✅ ${r1.insertedCount} municipios y ${r2.insertedCount} lugares cargados en "${DB_NAME}".`);
+    console.log(
+      `✅ ${r1.insertedCount} municipios, ${r2.insertedCount} lugares y ${r3.insertedCount} rutas cargados en "${DB_NAME}".`
+    );
   } finally {
     await client.close();
   }

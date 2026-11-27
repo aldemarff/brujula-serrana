@@ -7,6 +7,7 @@ import { CATEGORIAS, FONDOS_MUNICIPIO } from "@/lib/categorias";
 import {
   getLugares,
   getMunicipios,
+  getRutas,
   nombresMunicipio,
   puntosMapa,
   resumenMunicipios,
@@ -41,7 +42,7 @@ function elegirImperdibles(lugares, cuantos = 6) {
 }
 
 export default async function Inicio() {
-  const [municipios, lugares] = await Promise.all([getMunicipios(), getLugares()]);
+  const [municipios, lugares, rutas] = await Promise.all([getMunicipios(), getLugares(), getRutas()]);
   const resumen = resumenMunicipios(municipios, lugares);
   const nombres = nombresMunicipio(municipios);
   const categorias = CATEGORIAS.map((c) => ({
@@ -182,6 +183,36 @@ export default async function Inicio() {
           ))}
         </div>
       </section>
+
+      {rutas.length > 0 && (
+        <section className="contenedor seccion" data-aparecer>
+          <div className="seccion-titulo">
+            <h2>Rutas sugeridas</h2>
+            <p>
+              Recorridos listos para seguir · <Link href="/rutas">ver todas →</Link>
+            </p>
+          </div>
+          <ul className="otras-rutas rutas-inicio">
+            {rutas.map((r) => (
+              <li key={r.id} style={{ "--c": r.color }}>
+                <Link href={`/rutas/${r.id}`}>
+                  <span className="rutas-inicio-ico" aria-hidden="true">
+                    {r.icono}
+                  </span>
+                  <span>
+                    <strong>{r.nombre}</strong>
+                    <small>
+                      {r.paradas.length} paradas
+                      {r.distancia_km != null ? ` · ${r.distancia_km} km` : ""}
+                      {r.modo === "pie" ? " · a pie" : " · en auto"}
+                    </small>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="contenedor seccion" data-aparecer>
         <div className="seccion-titulo">
