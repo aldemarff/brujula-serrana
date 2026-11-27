@@ -23,7 +23,12 @@ function elegirImperdibles(lugares, cuantos = 6) {
         !l.por_verificar &&
         l.precision_coord !== "no_aplica"
     )
-    .sort((a, b) => (b.calificacion_google ?? 0) - (a.calificacion_google ?? 0) || a.codigo.localeCompare(b.codigo));
+    .sort(
+      (a, b) =>
+        (b.fotos?.length ? 1 : 0) - (a.fotos?.length ? 1 : 0) || // primero los que tienen foto
+        (b.calificacion_google ?? 0) - (a.calificacion_google ?? 0) ||
+        a.codigo.localeCompare(b.codigo)
+    );
 
   const porMunicipio = {};
   for (const l of candidatos) (porMunicipio[l.municipio] ??= []).push(l);
@@ -134,11 +139,11 @@ export default async function Inicio() {
               </>
             );
             return vacio ? (
-              <div key={m.prefijo} className="muni muni-vacio" style={estilo}>
+              <div key={m.prefijo} className={`muni muni-vacio ${m.imagen ? "con-foto" : ""}`} style={estilo}>
                 {contenido}
               </div>
             ) : (
-              <Link key={m.prefijo} className="muni" href={`/municipio/${m.prefijo}`} style={estilo}>
+              <Link key={m.prefijo} className={`muni ${m.imagen ? "con-foto" : ""}`} href={`/municipio/${m.prefijo}`} style={estilo}>
                 {contenido}
               </Link>
             );

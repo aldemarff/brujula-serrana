@@ -85,7 +85,10 @@ export default async function VistaExplorar({ prefijoFijo, filtros }) {
 
   return (
     <>
-      <section className="cabecera sierra">
+      <section
+        className={`cabecera sierra ${muni?.imagen ? "con-foto" : ""}`}
+        style={muni?.imagen ? { "--foto": `url("${muni.imagen}")` } : undefined}
+      >
         <div className="contenedor">
           <p className="migas">
             <Link href="/">Inicio</Link> / {muni ? muni.nombre : "Explorar"}
@@ -93,6 +96,11 @@ export default async function VistaExplorar({ prefijoFijo, filtros }) {
           <h1>{muni ? muni.nombre : "Toda la Sierra Gorda"}</h1>
           {muni?.lema && <p className="cabecera-lema">{muni.lema}</p>}
         </div>
+        {muni?.imagen_credito?.credito && (
+          <a className="credito-foto" href={muni.imagen_credito.pagina} target="_blank" rel="noopener noreferrer">
+            Foto: {muni.imagen_credito.credito} · {muni.imagen_credito.licencia}
+          </a>
+        )}
       </section>
 
       <section className="contenedor filtros">

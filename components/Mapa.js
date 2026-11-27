@@ -35,7 +35,15 @@ export default function Mapa({ puntos = [], zoom = 13, className = "mapa" }) {
         // Creamos el contenido con DOM (no con HTML en texto) para evitar inyecciones.
         const enlace = document.createElement("a");
         enlace.href = `/lugar/${encodeURIComponent(p.codigo)}`;
-        enlace.textContent = p.nombre;
+        if (p.foto) {
+          const img = document.createElement("img");
+          img.src = p.foto;
+          img.alt = "";
+          img.loading = "lazy";
+          img.className = "popup-foto";
+          enlace.appendChild(img);
+        }
+        enlace.appendChild(document.createTextNode(p.nombre));
         if (p.lugar) {
           const sub = document.createElement("small");
           sub.textContent = p.lugar;

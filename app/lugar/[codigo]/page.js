@@ -4,8 +4,10 @@ import { notFound } from "next/navigation";
 import Mapa from "@/components/Mapa";
 import Tarjeta from "@/components/Tarjeta";
 import AccionesLugar from "@/components/AccionesLugar";
+import Galeria from "@/components/Galeria";
 import { estiloCategoria, TEXTO_PRECISION } from "@/lib/categorias";
 import { getLugar, getLugares, getMunicipios, nombresMunicipio, puntosMapa, tieneCoordenadas } from "@/lib/datos";
+import { distanciaKm } from "@/lib/mapa-utils";
 
 // /lugar/JAL-010 → ficha de un lugar.
 
@@ -19,7 +21,13 @@ export async function generateMetadata({ params }) {
   const { codigo } = await params;
   const l = await getLugar(codigo.toUpperCase());
   if (!l) return { title: "Lugar no encontrado" };
-  return { title: l.nombre, description: l.descripcion?.slice(0, 160) };
+  const foto = l.fotos?.[0];
+  return {
+    title: l.nombre,
+    description: l.descripcion?.slice(0, 160),
+    // Al compartir el enlace en redes se ve la primera foto del lugar (si tiene).
+    ...(foto?.url ? { openGraph: { images: [{ url: foto.url, width: foto.ancho, height: foto.alto }] } } : {}),
+  };
 }
 
 export default function PaginaLugar({ params }) {
@@ -39,6 +47,21 @@ function relacionados(lugar, lugares, cuantos = 3) {
     .slice(0, cuantos);
 }
 
+// "Cerca de aquí": los lugares con ubicación más cercanos (de cualquier municipio), a menos de 25 km.
+// No se usa si la ubicación es "pendiente" o "no aplica".
+function cercanos(lugar, lugares, excluir, cuantos = 5) {
+  if (!tieneCoordenadas(lugar) || !["exacta", "aproximada", "localidad"].includes(lugar.precision_coord)) return [];
+  const aqui = { lat: lugar.latitud, lng: lugar.longitud };
+  return lugares
+    .filter((l) => l.codigo !== lugar.codigo && !excluir.has(l.codigo) && tieneCoordenadas(l))
+    .map((l) => ({ l, km: distanciaKm(aqui, { lat: l.latitud, lng: l.longitud }) }))
+    .filter((x) => x.km <= 25)
+    .sort((a, b) => a.km - b.km || a.l.codigo.localeCompare(b.l.codigo))
+    .slice(0, cuantos);
+}
+
+const textoDistancia = (km) => (km < 0.3 ? "en la misma zona" : km < 10 ? `a ${km.toFixed(1)} km` : `a ${Math.round(km)} km`);
+
 async function Ficha({ params }) {
   const { codigo } = await params;
   const [lugar, lugares, municipios] = await Promise.all([
@@ -53,6 +76,8 @@ async function Ficha({ params }) {
   const { color, icono } = estiloCategoria(lugar.categoria);
   const fotos = (lugar.fotos ?? []).map((f) => (typeof f === "string" ? { url: f } : f)).filter((f) => f?.url);
   const cerca = relacionados(lugar, lugares);
+  const vecinos = cercanos(lugar, lugares, new Set(cerca.map((c) => c.codigo)));
+  const portada = fotos[0]?.url;
 
   // Solo mostramos los datos que existen (no inventamos horarios, costos ni teléfonos).
   const datos = [
@@ -71,7 +96,10 @@ async function Ficha({ params }) {
 
   return (
     <>
-      <section className="ficha-cabecera sierra" style={{ "--cat": color }}>
+      <section
+        className={`ficha-cabecera sierra ${portada ? "con-foto" : ""}`}
+        style={{ "--cat": color, ...(portada ? { "--foto": `url("${portada}")` } : {}) }}
+      >
         <div className="contenedor">
           <p className="migas">
             <Link href="/">Inicio</Link> / <Link href={`/municipio/${lugar.municipio}`}>{municipio}</Link> /{" "}
@@ -104,15 +132,7 @@ async function Ficha({ params }) {
       <section className="contenedor ficha">
         <article>
           {fotos.length ? (
-            <div className="galeria">
-              {fotos.map((f, i) => (
-                <figure key={i}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={f.url} alt={f.descripcion || lugar.nombre} loading="lazy" />
-                  {f.credito && <figcaption>Foto: {f.credito}</figcaption>}
-                </figure>
-              ))}
-            </div>
+            <Galeria fotos={fotos} nombre={lugar.nombre} />
           ) : (
             <div className="galeria-vacia sierra" style={{ "--cat": color }}>
               <span aria-hidden="true">{icono}</span>
@@ -139,6 +159,42 @@ async function Ficha({ params }) {
                   <Tarjeta key={c.codigo} lugar={c} nombres={nombres} />
                 ))}
               </div>
+            </>
+          )}
+
+          {vecinos.length > 0 && (
+            <>
+              <h2>Cerca de aquí</h2>
+              <ul className="cercanos">
+                {vecinos.map(({ l, km }) => {
+                  const est = estiloCategoria(l.categoria);
+                  const mini = l.fotos?.[0]?.miniatura || l.fotos?.[0]?.url;
+                  return (
+                    <li key={l.codigo}>
+                      <Link href={`/lugar/${l.codigo}`} style={{ "--cat": est.color }}>
+                        <span className="cercanos-img">
+                          {mini ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={mini} alt="" loading="lazy" />
+                          ) : (
+                            <span aria-hidden="true">{est.icono}</span>
+                          )}
+                        </span>
+                        <span className="cercanos-texto">
+                          <strong>{l.nombre}</strong>
+                          <small>
+                            {est.icono} {l.categoria} · {nombres[l.municipio] ?? l.municipio}
+                          </small>
+                        </span>
+                        <span className="cercanos-km">{textoDistancia(km)}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+              <p className="nota-mapa">
+                Distancias en línea recta; varias ubicaciones son aproximadas (centro de la localidad).
+              </p>
             </>
           )}
         </article>

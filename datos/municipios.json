@@ -4,34 +4,59 @@
         "estado": "Querétaro",
         "prefijo": "JAL",
         "lema": "Pueblo Mágico entre misiones, presa y sierra",
-        "imagen": null
+        "imagen": "https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/3\/3e\/OverlookJalpan.JPG\/960px-OverlookJalpan.JPG",
+        "imagen_credito": {
+            "credito": "AlejandroLinaresGarcia",
+            "licencia": "CC BY-SA 4.0",
+            "pagina": "https:\/\/commons.wikimedia.org\/wiki\/File:OverlookJalpan.JPG",
+            "fuente": "Wikimedia Commons"
+        }
     },
     {
         "nombre": "Arroyo Seco",
         "estado": "Querétaro",
         "prefijo": "ARS",
         "lema": "Guacamayas, ríos y la misión más pequeña",
-        "imagen": null
+        "imagen": "https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/8\/8a\/PlazaChurchArroyoSecoQRO.JPG\/960px-PlazaChurchArroyoSecoQRO.JPG",
+        "imagen_credito": {
+            "credito": "AlejandroLinaresGarcia",
+            "licencia": "CC BY-SA 4.0",
+            "pagina": "https:\/\/commons.wikimedia.org\/wiki\/File:PlazaChurchArroyoSecoQRO.JPG",
+            "fuente": "Wikimedia Commons"
+        }
     },
     {
         "nombre": "Landa de Matamoros",
         "estado": "Querétaro",
         "prefijo": "LAN",
         "lema": "Dos misiones, café de altura y fósiles marinos",
-        "imagen": null
+        "imagen": "https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/1\/1f\/Misi%C3%B3n_de_Landa_de_Matamoros%2C_Quer%C3%A9taro%2C_M%C3%A9xico.jpg\/960px-Misi%C3%B3n_de_Landa_de_Matamoros%2C_Quer%C3%A9taro%2C_M%C3%A9xico.jpg",
+        "imagen_credito": {
+            "credito": "Elisa.saga",
+            "licencia": "CC BY-SA 4.0",
+            "pagina": "https:\/\/commons.wikimedia.org\/wiki\/File:Misi%C3%B3n_de_Landa_de_Matamoros,_Quer%C3%A9taro,_M%C3%A9xico.jpg",
+            "fuente": "Wikimedia Commons"
+        }
     },
     {
         "nombre": "San Joaquín",
         "estado": "Querétaro",
         "prefijo": "SJO",
         "lema": "La Catedral del Huapango, grutas y bosque",
-        "imagen": null
+        "imagen": "https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/1\/10\/San_Joaqu%C3%ADn%2C_Quer%C3%A9taro.jpg\/960px-San_Joaqu%C3%ADn%2C_Quer%C3%A9taro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "imagen_credito": {
+            "credito": "A01703787 Edith",
+            "licencia": "CC0",
+            "pagina": "https:\/\/commons.wikimedia.org\/wiki\/File:San_Joaqu%C3%ADn,_Quer%C3%A9taro.jpg",
+            "fuente": "Wikimedia Commons"
+        }
     },
     {
         "nombre": "Pinal de Amoles",
         "estado": "Querétaro",
         "prefijo": "PIN",
         "lema": null,
-        "imagen": null
+        "imagen": null,
+        "imagen_credito": null
     }
 ]

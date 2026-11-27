@@ -394,4 +394,74 @@ h1,h2,h3{font-family:var(--serif);color:var(--tierra);line-height:1.15;margin:0 
   .mapa-panel{border-right:0;overflow:visible}
 }
 
+/* ===== Fotos ===== */
+/* Cabeceras con foto de fondo (ficha y municipio) */
+.ficha-cabecera.con-foto,.cabecera.con-foto{position:relative;background:
+  linear-gradient(100deg,rgba(26,18,10,.9) 0%,rgba(26,18,10,.65) 45%,rgba(26,18,10,.25) 100%),
+  var(--foto) center/cover no-repeat,var(--tierra)}
+.ficha-cabecera.con-foto{padding:3.5rem 0 3.5rem}
+.cabecera.con-foto{padding:3.5rem 0 3rem}
+.con-foto.sierra::before,.con-foto.sierra::after{display:none}
+.credito-foto{position:absolute;right:.8rem;bottom:.5rem;font-size:.7rem;color:rgba(255,255,255,.7);text-decoration:none}
+.credito-foto:hover{color:#fff;text-decoration:underline}
+
+/* Municipios con foto: sin las montañas dibujadas */
+.muni.con-foto .sierra-capa{display:none}
+.muni.con-foto{background-size:cover;background-position:center}
+.muni.con-foto{transition:transform .2s,background-size .6s}
+
+/* Tarjetas con foto */
+.tarjeta-img.con-foto{background:var(--linea)}
+
+/* Galería de la ficha */
+.galeria2{margin-bottom:1.5rem}
+.galeria2-principal{margin:0}
+.galeria2-abrir{display:block;position:relative;width:100%;padding:0;border:0;background:var(--linea);border-radius:var(--radio);overflow:hidden;cursor:zoom-in}
+.galeria2-abrir img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;animation:aparecer-foto .45s ease}
+.galeria2-lupa{position:absolute;right:.7rem;bottom:.7rem;width:2.2rem;height:2.2rem;display:grid;place-items:center;border-radius:50%;
+  background:rgba(26,18,10,.6);color:#fff;font-size:1.1rem;opacity:0;transition:opacity .2s}
+.galeria2-abrir:hover .galeria2-lupa,.galeria2-abrir:focus-visible .galeria2-lupa{opacity:1}
+.galeria2 figcaption,.visor figcaption{font-size:.75rem;color:var(--suave);margin-top:.35rem}
+.galeria2 figcaption a{color:inherit}
+.galeria2-miniaturas{display:flex;gap:.5rem;margin-top:.6rem;overflow-x:auto;padding-bottom:.2rem}
+.galeria2-miniaturas button{flex:0 0 auto;width:92px;aspect-ratio:4/3;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:var(--linea);opacity:.7;transition:opacity .2s,border-color .2s}
+.galeria2-miniaturas button.activa,.galeria2-miniaturas button:hover{opacity:1;border-color:var(--ocre)}
+.galeria2-miniaturas img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes aparecer-foto{from{opacity:.3;transform:scale(1.02)}to{opacity:1;transform:none}}
+
+/* Visor a pantalla completa */
+.visor{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(15,10,6,.94);color:#fff}
+.visor[open]{display:flex;align-items:center;justify-content:center}
+.visor::backdrop{background:rgba(15,10,6,.7)}
+.visor figure{margin:0;max-width:min(1280px,92vw);text-align:center}
+.visor img{max-width:100%;max-height:82dvh;object-fit:contain;border-radius:6px}
+.visor figcaption{color:rgba(255,255,255,.75)}
+.visor figcaption a{color:#fff}
+.visor-cerrar,.visor-flecha{position:absolute;border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.visor-cerrar{top:1rem;right:1rem;width:2.6rem;height:2.6rem;font-size:1.2rem}
+.visor-flecha{top:50%;transform:translateY(-50%);width:3rem;height:3rem;font-size:2rem;line-height:1}
+.visor-flecha.izq{left:1rem}.visor-flecha.der{right:1rem}
+.visor-cerrar:hover,.visor-flecha:hover{background:rgba(255,255,255,.25)}
+
+/* Fotos en las ventanitas de los mapas */
+.popup3d-foto,.popup-foto{display:block;width:100%;height:110px;object-fit:cover;border-radius:6px;margin-bottom:.35rem}
+.leaflet-popup-content a .popup-foto{width:200px}
+
+/* Cerca de aquí */
+.cercanos{list-style:none;padding:0;margin:0 0 .4rem;display:grid;gap:.5rem}
+.cercanos a{display:grid;grid-template-columns:64px 1fr auto;gap:.8rem;align-items:center;padding:.5rem;border:1px solid var(--linea);
+  border-radius:12px;background:#fff;text-decoration:none;color:var(--texto);transition:transform .2s,box-shadow .2s,border-color .2s}
+.cercanos a:hover{transform:translateX(4px);border-color:var(--cat);box-shadow:var(--sombra)}
+.cercanos-img{width:64px;height:48px;border-radius:8px;overflow:hidden;display:grid;place-items:center;font-size:1.4rem;
+  background:color-mix(in srgb,var(--cat) 14%,#fff)}
+.cercanos-img img{width:100%;height:100%;object-fit:cover}
+.cercanos-texto{display:flex;flex-direction:column;min-width:0}
+.cercanos-texto strong{font-family:var(--serif);color:var(--tierra);line-height:1.2}
+.cercanos-texto small{color:var(--suave);font-size:.8rem}
+.cercanos-km{font-size:.8rem;font-weight:600;color:var(--cat);white-space:nowrap}
+
+/* Créditos */
+.creditos{font-size:.85rem;color:var(--suave);columns:2 340px;column-gap:2rem}
+.creditos li{break-inside:avoid;margin-bottom:.35rem}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

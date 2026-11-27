@@ -107,9 +107,45 @@ export default async function Acerca() {
         <h2>Siguientes pasos</h2>
         <ul>
           <li>Verificar en campo horarios, costos y teléfonos de los lugares marcados “Por verificar”.</li>
-          <li>Tomar y registrar fotografías de cada lugar.</li>
+          <li>Tomar fotografías propias de los lugares que aún no tienen (hoteles, restaurantes, rutas).</li>
           <li>Afinar coordenadas de los lugares que hoy usan el centro de la localidad.</li>
           <li>Completar restaurantes de Landa de Matamoros e iniciar Pinal de Amoles.</li>
+        </ul>
+      </section>
+
+      <section className="contenedor seccion texto-proyecto" data-aparecer id="creditos">
+        <h2>Créditos de las fotografías</h2>
+        <p>
+          Las fotos vienen de <a href="https://commons.wikimedia.org">Wikimedia Commons</a> y tienen licencias libres
+          (Creative Commons o dominio público), que permiten usarlas citando al autor. Gracias a cada fotógrafo.
+        </p>
+        <ul className="creditos">
+          {municipios
+            .filter((m) => m.imagen_credito?.credito)
+            .map((m) => (
+              <li key={m.prefijo}>
+                <b>{m.nombre}</b> (portada): {m.imagen_credito.credito} ·{" "}
+                <a href={m.imagen_credito.pagina} target="_blank" rel="noopener noreferrer">
+                  {m.imagen_credito.licencia}
+                </a>
+              </li>
+            ))}
+          {lugares
+            .filter((l) => l.fotos?.some((f) => f.credito))
+            .map((l) => (
+              <li key={l.codigo}>
+                <Link href={`/lugar/${l.codigo}`}>{l.nombre}</Link>:{" "}
+                {l.fotos.map((f, i) => (
+                  <span key={f.url}>
+                    {i > 0 && "; "}
+                    {f.credito} ·{" "}
+                    <a href={f.pagina} target="_blank" rel="noopener noreferrer">
+                      {f.licencia || "ver licencia"}
+                    </a>
+                  </span>
+                ))}
+              </li>
+            ))}
         </ul>
       </section>
     </>

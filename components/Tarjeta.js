@@ -10,11 +10,11 @@ function recortar(texto, max = 130) {
 export default function Tarjeta({ lugar, nombres }) {
   const { color, icono } = estiloCategoria(lugar.categoria);
   const portada = lugar.fotos?.[0];
-  const urlFoto = typeof portada === "string" ? portada : portada?.url;
+  const urlFoto = typeof portada === "string" ? portada : portada?.miniatura || portada?.url;
 
   return (
     <Link className="tarjeta" href={`/lugar/${lugar.codigo}`} style={{ "--cat": color }}>
-      <div className="tarjeta-img sierra">
+      <div className={`tarjeta-img ${urlFoto ? "con-foto" : "sierra"}`}>
         {urlFoto ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={urlFoto} alt="" loading="lazy" />

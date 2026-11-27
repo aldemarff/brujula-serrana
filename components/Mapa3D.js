@@ -97,6 +97,14 @@ function crearPopup(p) {
   const enlace = document.createElement("a");
   enlace.href = `/lugar/${encodeURIComponent(p.codigo)}`;
   enlace.textContent = "Ver ficha →";
+  if (p.foto) {
+    const img = document.createElement("img");
+    img.src = p.foto;
+    img.alt = "";
+    img.loading = "lazy";
+    img.className = "popup3d-foto";
+    caja.append(img);
+  }
   caja.append(cat, titulo, lugar, enlace);
   return caja;
 }

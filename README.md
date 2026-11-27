@@ -18,6 +18,9 @@ Incluye los municipios de **Jalpan de Serra**, **Arroyo Seco**, **Landa de Matam
   (exacta, aproximada o de la localidad).
 - Los datos pendientes de confirmar se muestran con el aviso **"Por verificar"**. No se inventan horarios,
   costos ni teléfonos.
+- **55 fotos de 27 lugares** y portadas de los 4 municipios, tomadas de **Wikimedia Commons** con licencias libres
+  (Creative Commons o dominio público). Cada foto muestra su autor y licencia, y la lista completa está en
+  `/acerca#creditos`.
 
 ## Páginas
 
@@ -26,10 +29,10 @@ Incluye los municipios de **Jalpan de Serra**, **Arroyo Seco**, **Landa de Matam
 | Inicio | `/` | Buscador, cifras generales, municipios, categorías, "Imperdibles" y mapa de la región |
 | Explorar | `/explorar` | Filtros por municipio y categoría, búsqueda, orden y mapa lateral. Ejemplo: `/explorar?m=JAL&cat=Natural&q=rio&orden=nombre` |
 | Municipio | `/municipio/JAL` | La vista de Explorar fija en un municipio |
-| Ficha | `/lugar/JAL-010` | Descripción, datos útiles, dirección, teléfono, horario, costo, calificación, mapa y lugares cercanos |
+| Ficha | `/lugar/JAL-010` | Galería de fotos con visor a pantalla completa, descripción, datos útiles, dirección, teléfono, horario, costo, calificación, mapa, "También en el municipio" y "Cerca de aquí" (lugares más cercanos con su distancia) |
 | Mapa 3D | `/mapa` | Mapa con el relieve real de la sierra e imagen satelital. Filtros por categoría y municipio, búsqueda y "recorrido automático" que vuela de un lugar a otro. `/mapa?lugar=JAL-012` abre directo en un lugar |
 | Mis lugares | `/mis-lugares` | Los lugares que guardaste con ♡, con su propio mapa 3D. Se guardan en tu navegador, sin cuenta |
-| Acerca | `/acerca` | Objetivo, cómo está construido y avance del inventario por municipio |
+| Acerca | `/acerca` | Objetivo, cómo está construido, avance del inventario por municipio y créditos de las fotos |
 
 **Otros detalles:**
 - Animaciones: montañas en movimiento en la portada, contadores, secciones que aparecen al hacer scroll y efectos al pasar el mouse. Se desactivan si el sistema pide "reducir movimiento".
@@ -114,7 +117,7 @@ Para actualizar el sitio basta con hacer `git push` a la rama `main`.
 ## Siguientes pasos
 
 - Verificar en campo horarios, costos y teléfonos de los lugares marcados "Por verificar".
-- Tomar y registrar fotografías de cada lugar.
+- Tomar fotografías propias de los lugares que aún no tienen (hoteles, restaurantes y rutas).
 - Afinar las coordenadas que hoy usan el centro de la localidad (tomadas de OpenStreetMap, Wikidata o GeoNames)
   y ubicar los 16 lugares que aún no tienen un punto claro (rutas con varias comunidades o "todo el municipio").
 - Completar los restaurantes de Landa de Matamoros e iniciar Pinal de Amoles.
