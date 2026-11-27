@@ -56,7 +56,12 @@
         "estado": "Querétaro",
         "prefijo": "PIN",
         "lema": null,
-        "imagen": null,
-        "imagen_credito": null
+        "imagen": "https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/b\/b6\/ChurchPinalAmoles.JPG\/960px-ChurchPinalAmoles.JPG",
+        "imagen_credito": {
+            "credito": "AlejandroLinaresGarcia",
+            "licencia": "CC BY-SA 4.0",
+            "pagina": "https:\/\/commons.wikimedia.org\/wiki\/File:ChurchPinalAmoles.JPG",
+            "fuente": "Wikimedia Commons"
+        }
     }
 ]

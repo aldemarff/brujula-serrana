@@ -409,6 +409,8 @@ h1,h2,h3{font-family:var(--serif);color:var(--tierra);line-height:1.15;margin:0 
 .muni.con-foto .sierra-capa{display:none}
 .muni.con-foto{background-size:cover;background-position:center}
 .muni.con-foto{transition:transform .2s,background-size .6s}
+/* Pinal de Amoles ("Próximamente"): con foto, solo un poco apagada */
+.muni-vacio.con-foto{filter:grayscale(.45) brightness(.92);opacity:.92}
 
 /* Tarjetas con foto */
 .tarjeta-img.con-foto{background:var(--linea)}

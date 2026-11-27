@@ -976,7 +976,18 @@
         "fotos_url": null,
         "por_verificar": 1,
         "activo": 1,
-        "fotos": []
+        "fotos": [
+            {
+                "url": "https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/7\/74\/Rio_Jalpan%2C_Sierra_Gorda%2C_Quer%C3%A9taro-_Jalpan_River%2C_Quer%C3%A9taro_%2823914077944%29.jpg\/1280px-Rio_Jalpan%2C_Sierra_Gorda%2C_Quer%C3%A9taro-_Jalpan_River%2C_Quer%C3%A9taro_%2823914077944%29.jpg",
+                "miniatura": "https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/7\/74\/Rio_Jalpan%2C_Sierra_Gorda%2C_Quer%C3%A9taro-_Jalpan_River%2C_Quer%C3%A9taro_%2823914077944%29.jpg\/500px-Rio_Jalpan%2C_Sierra_Gorda%2C_Quer%C3%A9taro-_Jalpan_River%2C_Quer%C3%A9taro_%2823914077944%29.jpg",
+                "ancho": 1280,
+                "alto": 853,
+                "credito": "Comisión Mexicana de Filmaciones from México D. F., México",
+                "licencia": "CC BY-SA 2.0",
+                "pagina": "https:\/\/commons.wikimedia.org\/wiki\/File:Rio_Jalpan,_Sierra_Gorda,_Quer%C3%A9taro-_Jalpan_River,_Quer%C3%A9taro_(23914077944).jpg",
+                "fuente": "Wikimedia Commons"
+            }
+        ]
     },
     {
         "codigo": "JAL-008",
@@ -1735,6 +1746,16 @@
                 "licencia": "CC BY-SA 4.0",
                 "pagina": "https:\/\/commons.wikimedia.org\/wiki\/File:Quiosco_Jalpan_de_Serra.jpg",
                 "fuente": "Wikimedia Commons"
+            },
+            {
+                "url": "https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/b\/b3\/FrailePlazaJalpan3.JPG\/1280px-FrailePlazaJalpan3.JPG",
+                "miniatura": "https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/b\/b3\/FrailePlazaJalpan3.JPG\/500px-FrailePlazaJalpan3.JPG",
+                "ancho": 1280,
+                "alto": 857,
+                "credito": "AlejandroLinaresGarcia",
+                "licencia": "CC BY-SA 4.0",
+                "pagina": "https:\/\/commons.wikimedia.org\/wiki\/File:FrailePlazaJalpan3.JPG",
+                "fuente": "Wikimedia Commons"
             }
         ]
     },
@@ -1940,7 +1961,18 @@
         "fotos_url": null,
         "por_verificar": 1,
         "activo": 1,
-        "fotos": []
+        "fotos": [
+            {
+                "url": "https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/9\/94\/Artesanias_Jalpan_de_Serra.jpg\/1280px-Artesanias_Jalpan_de_Serra.jpg",
+                "miniatura": "https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/9\/94\/Artesanias_Jalpan_de_Serra.jpg\/500px-Artesanias_Jalpan_de_Serra.jpg",
+                "ancho": 1280,
+                "alto": 1707,
+                "credito": "A01337320Rosa",
+                "licencia": "CC BY-SA 4.0",
+                "pagina": "https:\/\/commons.wikimedia.org\/wiki\/File:Artesanias_Jalpan_de_Serra.jpg",
+                "fuente": "Wikimedia Commons"
+            }
+        ]
     },
     {
         "codigo": "JAL-039",
@@ -1966,7 +1998,18 @@
         "fotos_url": null,
         "por_verificar": 0,
         "activo": 1,
-        "fotos": []
+        "fotos": [
+            {
+                "url": "https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/c\/cf\/Carretera_Jalpan_de_Serra%2C_QRO_%2C_M%C3%A9xico.jpg\/1280px-Carretera_Jalpan_de_Serra%2C_QRO_%2C_M%C3%A9xico.jpg",
+                "miniatura": "https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/c\/cf\/Carretera_Jalpan_de_Serra%2C_QRO_%2C_M%C3%A9xico.jpg\/500px-Carretera_Jalpan_de_Serra%2C_QRO_%2C_M%C3%A9xico.jpg",
+                "ancho": 1280,
+                "alto": 368,
+                "credito": "Renata Frias",
+                "licencia": "CC BY-SA 4.0",
+                "pagina": "https:\/\/commons.wikimedia.org\/wiki\/File:Carretera_Jalpan_de_Serra,_QRO_,_M%C3%A9xico.jpg",
+                "fuente": "Wikimedia Commons"
+            }
+        ]
     },
     {
         "codigo": "JAL-040",
@@ -2627,7 +2670,18 @@
         "fotos_url": null,
         "por_verificar": 1,
         "activo": 1,
-        "fotos": []
+        "fotos": [
+            {
+                "url": "https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/4\/43\/EntranceCommMusTilaco.JPG\/1280px-EntranceCommMusTilaco.JPG",
+                "miniatura": "https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/4\/43\/EntranceCommMusTilaco.JPG\/500px-EntranceCommMusTilaco.JPG",
+                "ancho": 1280,
+                "alto": 1912,
+                "credito": "AlejandroLinaresGarcia",
+                "licencia": "CC BY-SA 4.0",
+                "pagina": "https:\/\/commons.wikimedia.org\/wiki\/File:EntranceCommMusTilaco.JPG",
+                "fuente": "Wikimedia Commons"
+            }
+        ]
     },
     {
         "codigo": "LAN-008",
@@ -2830,7 +2884,18 @@
         "fotos_url": null,
         "por_verificar": 0,
         "activo": 1,
-        "fotos": []
+        "fotos": [
+            {
+                "url": "https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/2\/25\/Letras_de_Matamoros_en_Landa_de_Matamoros%2C_Quer%C3%A9taro.jpg\/1280px-Letras_de_Matamoros_en_Landa_de_Matamoros%2C_Quer%C3%A9taro.jpg",
+                "miniatura": "https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/2\/25\/Letras_de_Matamoros_en_Landa_de_Matamoros%2C_Quer%C3%A9taro.jpg\/500px-Letras_de_Matamoros_en_Landa_de_Matamoros%2C_Quer%C3%A9taro.jpg",
+                "ancho": 1280,
+                "alto": 960,
+                "credito": "A01376766",
+                "licencia": "CC BY-SA 4.0",
+                "pagina": "https:\/\/commons.wikimedia.org\/wiki\/File:Letras_de_Matamoros_en_Landa_de_Matamoros,_Quer%C3%A9taro.jpg",
+                "fuente": "Wikimedia Commons"
+            }
+        ]
     },
     {
         "codigo": "SJO-001",
@@ -3152,7 +3217,28 @@
         "fotos_url": null,
         "por_verificar": 0,
         "activo": 1,
-        "fotos": []
+        "fotos": [
+            {
+                "url": "https:\/\/upload.wikimedia.org\/wikipedia\/commons\/5\/5e\/Plaza_Principal_y_Templo_de_San_Jos%C3%A9.JPG",
+                "miniatura": "https:\/\/upload.wikimedia.org\/wikipedia\/commons\/5\/5e\/Plaza_Principal_y_Templo_de_San_Jos%C3%A9.JPG",
+                "ancho": 640,
+                "alto": 480,
+                "credito": "Hector Cristo",
+                "licencia": "CC BY-SA 4.0",
+                "pagina": "https:\/\/commons.wikimedia.org\/wiki\/File:Plaza_Principal_y_Templo_de_San_Jos%C3%A9.JPG",
+                "fuente": "Wikimedia Commons"
+            },
+            {
+                "url": "https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/5\/52\/Vista_de_San_Joaquin._Al_centro_Templo_Se%C3%B1or_San_Jose.jpg\/1280px-Vista_de_San_Joaquin._Al_centro_Templo_Se%C3%B1or_San_Jose.jpg",
+                "miniatura": "https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/5\/52\/Vista_de_San_Joaquin._Al_centro_Templo_Se%C3%B1or_San_Jose.jpg\/500px-Vista_de_San_Joaquin._Al_centro_Templo_Se%C3%B1or_San_Jose.jpg",
+                "ancho": 1280,
+                "alto": 376,
+                "credito": "Abdeel Yañez Quintanar",
+                "licencia": "CC BY-SA 3.0",
+                "pagina": "https:\/\/commons.wikimedia.org\/wiki\/File:Vista_de_San_Joaquin._Al_centro_Templo_Se%C3%B1or_San_Jose.jpg",
+                "fuente": "Wikimedia Commons"
+            }
+        ]
     },
     {
         "codigo": "SJO-011",
@@ -3330,7 +3416,18 @@
         "fotos_url": null,
         "por_verificar": 0,
         "activo": 1,
-        "fotos": []
+        "fotos": [
+            {
+                "url": "https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/1\/1e\/Letras_San_Joaquin.jpg\/1280px-Letras_San_Joaquin.jpg",
+                "miniatura": "https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/1\/1e\/Letras_San_Joaquin.jpg\/500px-Letras_San_Joaquin.jpg",
+                "ancho": 1280,
+                "alto": 960,
+                "credito": "Alfredo Wolstano Cano Tellez",
+                "licencia": "CC BY-SA 4.0",
+                "pagina": "https:\/\/commons.wikimedia.org\/wiki\/File:Letras_San_Joaquin.jpg",
+                "fuente": "Wikimedia Commons"
+            }
+        ]
     },
     {
         "codigo": "SJO-017",

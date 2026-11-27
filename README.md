@@ -18,7 +18,7 @@ Incluye los municipios de **Jalpan de Serra**, **Arroyo Seco**, **Landa de Matam
   (exacta, aproximada o de la localidad).
 - Los datos pendientes de confirmar se muestran con el aviso **"Por verificar"**. No se inventan horarios,
   costos ni teléfonos.
-- **55 fotos de 27 lugares** y portadas de los 4 municipios, tomadas de **Wikimedia Commons** con licencias libres
+- **64 fotos de 34 lugares** y portadas de los 5 municipios (incluido Pinal de Amoles), tomadas de **Wikimedia Commons** con licencias libres
   (Creative Commons o dominio público). Cada foto muestra su autor y licencia, y la lista completa está en
   `/acerca#creditos`.
 
