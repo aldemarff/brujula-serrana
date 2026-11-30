@@ -28,20 +28,72 @@ Incluye los municipios de **Jalpan de Serra**, **Arroyo Seco**, **Landa de Matam
 |---|---|---|
 | Inicio | `/` | Buscador, cifras generales, municipios, categorías, "Imperdibles", rutas sugeridas y mapa 3D de la región |
 | Explorar | `/explorar` | Filtros por municipio y categoría, búsqueda, orden y mapa lateral. Ejemplo: `/explorar?m=JAL&cat=Natural&q=rio&orden=nombre` |
-| Municipio | `/municipio/JAL` | La vista de Explorar fija en un municipio |
+| Municipio | `/municipio/JAL` | Portada del municipio (cifras, imperdibles, clima y rutas que pasan por ahí) y su inventario completo con filtros. `/municipio/PIN` muestra "Próximamente" |
 | Ficha | `/lugar/JAL-010` | Galería de fotos con visor a pantalla completa, descripción, datos útiles, dirección, teléfono, horario, costo, calificación, mapa, clima en vivo, rutas de las que forma parte, "También en el municipio" y "Cerca de aquí" (lugares más cercanos con su distancia) |
 | Rutas | `/rutas` | 5 recorridos sugeridos (las cinco misiones, ríos de Arroyo Seco, Jalpan a pie, Landa y San Joaquín) en un mapa, más las rutas comunitarias de Jalpan |
 | Detalle de ruta | `/rutas/cinco-misiones` | Trazo real por carretera, paradas en orden con distancia y tiempo entre ellas, clima del punto de salida y botón para abrir la ruta en Google Maps |
 | Mapa 3D | `/mapa` | Mapa con el relieve real de la sierra e imagen satelital. Filtros por categoría y municipio, búsqueda y "recorrido automático" que vuela de un lugar a otro. `/mapa?lugar=JAL-012` abre directo en un lugar |
 | Mis lugares | `/mis-lugares` | Los lugares que guardaste con ♡, con su propio mapa 3D y **"Mi ruta"**: los ordena del más cercano al siguiente y abre el recorrido en Google Maps. Se guardan en tu navegador, sin cuenta |
 | Acerca | `/acerca` | Objetivo, cómo está construido, avance del inventario por municipio y créditos de las fotos |
+| Backend y servicios | `/backend` | Arquitectura, servicios en la nube, colecciones de la base, endpoints de la API y un probador en vivo |
 
 **Otros detalles:**
 - Animaciones: montañas en movimiento en la portada, contadores, secciones que aparecen al hacer scroll y efectos al pasar el mouse. Se desactivan si el sistema pide "reducir movimiento".
 - En cada ficha: botones **Guardar**, **Compartir** y **Cómo llegar** (Google Maps).
 - Página 404 amable, página de error y diseño responsive con menú ☰ en celular.
 - Ícono propio, imagen para compartir en redes (`/opengraph-image`), `sitemap.xml` y `robots.txt`.
-- La ruta `/api/salud` confirma la conexión con la base de datos.
+- En cada ficha, un formulario para **sugerir correcciones** (se guarda en MongoDB con `POST /api/sugerencias`).
+
+## Backend
+
+El backend corre en **Vercel** como funciones serverless de Next.js y lee/escribe en **MongoDB Atlas**.
+Documentación y probador en vivo: **[/backend](https://brujula-serrana.vercel.app/backend)**.
+
+### Base de datos
+
+- **Script completo de la base:** [`base-de-datos/sierra_gorda.mongodb.js`](base-de-datos/sierra_gorda.mongodb.js).
+  Crea las colecciones con su validación, inserta todos los datos y crea los índices (el equivalente en MongoDB de un `.sql`).
+  ```bash
+  mongosh "mongodb://localhost:27017" base-de-datos/sierra_gorda.mongodb.js
+  ```
+- **Modelo de datos, validación e índices:** [`base-de-datos/README.md`](base-de-datos/README.md).
+- **Colecciones:** `municipios` (5), `lugares` (111), `rutas` (5) y `sugerencias`.
+
+### API REST
+
+| Método | Endpoint | Qué hace |
+|---|---|---|
+| GET | `/api` | Índice de la API |
+| GET | `/api/salud` | Comprueba la conexión con MongoDB |
+| GET | `/api/municipios` | Municipios con total de lugares y verificados |
+| GET | `/api/municipios/{prefijo}` | Un municipio con conteos por categoría |
+| GET | `/api/lugares` | Lugares con filtros: `municipio`, `categoria`, `q`, `verificados`, `con_fotos`, `orden`, `limite`, `pagina` |
+| GET | `/api/lugares/{codigo}` | Ficha completa de un lugar y las rutas donde aparece |
+| GET | `/api/rutas` | Rutas sugeridas (`?linea=1` incluye el trazo) |
+| GET | `/api/rutas/{id}` | Una ruta con sus paradas y lugares |
+| GET | `/api/cerca?lat=&lng=` | Lugares más cercanos a un punto, con su distancia |
+| GET | `/api/estadisticas` | Cifras del inventario (agregaciones de MongoDB) |
+| POST | `/api/sugerencias` | Guarda una sugerencia de corrección `{ codigo, campo, mensaje }` |
+
+Ejemplo: `/api/lugares?municipio=ARS&categoria=Natural&orden=calificacion&limite=5`
+
+### Servicios que usa
+
+| Servicio | Para qué |
+|---|---|
+| **Vercel** (corre sobre Amazon Web Services) | Hosting del sitio y funciones serverless del backend |
+| **MongoDB Atlas** (M0 gratis) | Base de datos en la nube |
+| **GitHub** | Repositorio; cada push despliega en Vercel |
+| **AWS Terrain Tiles** (Amazon S3, datos abiertos) | Relieve del mapa 3D |
+| **OpenStreetMap** | Mapas 2D y calles |
+| **Esri World Imagery** | Imagen satelital del mapa 3D |
+| **Open-Meteo** (API) | Clima en vivo |
+| **OSRM** (API) | Trazo, distancia y tiempo de las rutas |
+| **Wikimedia Commons** | Fotos con licencias libres |
+| **Google Maps** (solo enlaces) y **Google Fonts** | "Cómo llegar" y tipografías |
+
+**No se usan** Oracle, Supabase, Firebase ni Azure. La primera versión usaba MySQL (archivos `.sql` en `datos/`)
+y se migró a MongoDB, porque las fotos y las paradas de las rutas encajan mejor como documentos.
 
 ## Tecnologías
 
@@ -65,11 +117,15 @@ Incluye los municipios de **Jalpan de Serra**, **Arroyo Seco**, **Landa de Matam
 ```
 app/                  Páginas (Inicio, Explorar, Municipio, Ficha, Rutas, Mapa 3D, Mis lugares, Acerca, 404) y estilos
 components/           Piezas reutilizables: tarjeta, mapa, menú, logo, vista de Explorar
+app/api/              Backend: API REST (municipios, lugares, rutas, cerca, estadísticas, sugerencias)
+base-de-datos/        Script completo de la base para mongosh, reglas de validación y modelo de datos
 lib/mongodb.js        Conexión a MongoDB (un solo cliente reutilizado)
+lib/api.js            Ayudantes de la API (respuestas, errores, validación)
 lib/datos.js          Lectura de datos con caché ("use cache")
 lib/categorias.js     Nombre del sitio, colores e íconos de las categorías
 scripts/seed.js       Carga datos/*.json en MongoDB (colecciones municipios, lugares y rutas)
 scripts/calcular-rutas.js  Calcula el trazo de cada ruta con OSRM (necesita internet)
+scripts/generar-script-bd.js  Genera base-de-datos/sierra_gorda.mongodb.js a partir de los JSON
 datos/                municipios.json, lugares.json, rutas.json y la versión SQL original (referencia)
 referencia/           Diseño aprobado (versión PHP y capturas)
 ```
@@ -110,6 +166,7 @@ referencia/           Diseño aprobado (versión PHP y capturas)
 | `npm run build` | Revisa la base (`seed.js --si-cambio`): la carga si está vacía, si los conteos no coinciden o si cambió el contenido de los JSON. Después genera la versión de producción |
 | `npm run start` | Sirve la versión de producción ya construida |
 | `npm run lint` | Revisa el código en busca de errores comunes |
+| `node scripts/generar-script-bd.js` | Vuelve a generar el script completo de la base después de cambiar los datos |
 
 ## Publicación en Vercel
 

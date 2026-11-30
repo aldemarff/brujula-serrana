@@ -1,6 +1,7 @@
 // Carga los datos de la carpeta datos/ en MongoDB.
 // Uso:  npm run seed      (lee MONGODB_URI de .env.local)
-// Cuidado: BORRA las colecciones "municipios" y "lugares" y las vuelve a crear.
+// Cuidado: BORRA los datos de "municipios", "lugares" y "rutas" y los vuelve a insertar.
+// Antes crea las colecciones con sus reglas de validación (base-de-datos/esquemas.js).
 //
 // Modo automático:  node scripts/seed.js --si-cambio
 // Lo usa "npm run build" (también en Vercel). Solo recarga si la base está vacía o si
@@ -15,13 +16,15 @@ const { MongoClient } = require("mongodb");
 const municipios = require(path.join(__dirname, "..", "datos", "municipios.json"));
 const lugares = require(path.join(__dirname, "..", "datos", "lugares.json"));
 const rutas = require(path.join(__dirname, "..", "datos", "rutas.json"));
+// Reglas de validación ($jsonSchema) e índices de cada colección.
+const { ESQUEMAS, INDICES } = require(path.join(__dirname, "..", "base-de-datos", "esquemas.js"));
 
 const DB_NAME = "sierra_gorda";
 
 // "Huella" de los datos: si cambia cualquier letra de los JSON, cambia la huella y se recarga.
 const HUELLA = require("node:crypto")
   .createHash("sha256")
-  .update(JSON.stringify({ municipios, lugares, rutas }))
+  .update(JSON.stringify({ municipios, lugares, rutas, ESQUEMAS, INDICES }))
   .digest("hex");
 
 async function main() {
@@ -57,21 +60,33 @@ async function main() {
       console.log(`La base tiene ${nm} municipios y ${nl} lugares, pero los JSON cambiaron; se recarga...`);
     }
 
-    // 1) Borrar lo que hubiera antes (si no existe la colección, no pasa nada).
+    // 1) Crear cada colección con su validación (o actualizarla si ya existe).
+    const existentes = new Set((await db.listCollections({}, { nameOnly: true }).toArray()).map((c) => c.name));
+    for (const [nombre, esquema] of Object.entries(ESQUEMAS)) {
+      const validacion = { validator: { $jsonSchema: esquema }, validationLevel: "strict", validationAction: "error" };
+      try {
+        if (existentes.has(nombre)) await db.command({ collMod: nombre, ...validacion });
+        else await db.createCollection(nombre, validacion);
+      } catch (err) {
+        // Si el usuario de la base no tiene permiso para cambiar colecciones, seguimos sin validación.
+        console.warn(`⚠️  No se pudo aplicar la validación a "${nombre}": ${err.message}`);
+      }
+    }
+
+    // 2) Borrar lo que hubiera antes (las sugerencias de los visitantes NO se borran).
     await db.collection("municipios").deleteMany({});
     await db.collection("lugares").deleteMany({});
     await db.collection("rutas").deleteMany({});
 
-    // 2) Insertar los datos de los JSON (copias, para no modificar los objetos originales).
+    // 3) Insertar los datos de los JSON (copias, para no modificar los objetos originales).
     const r1 = await db.collection("municipios").insertMany(municipios.map((m) => ({ ...m })));
     const r2 = await db.collection("lugares").insertMany(lugares.map((l) => ({ ...l })));
     const r3 = await db.collection("rutas").insertMany(rutas.map((r, orden) => ({ ...r, orden })));
-    await db.collection("rutas").createIndex({ id: 1 }, { unique: true });
 
-    // 3) Índices: hacen las búsquedas más rápidas y evitan códigos repetidos.
-    await db.collection("municipios").createIndex({ prefijo: 1 }, { unique: true });
-    await db.collection("lugares").createIndex({ codigo: 1 }, { unique: true });
-    await db.collection("lugares").createIndex({ municipio: 1, categoria: 1 });
+    // Índices: hacen las búsquedas más rápidas y evitan códigos repetidos.
+    for (const [nombre, lista] of Object.entries(INDICES)) {
+      for (const { llave, opciones } of lista) await db.collection(nombre).createIndex(llave, opciones ?? {});
+    }
 
     // 4) Guardar la huella para saber, en el siguiente build, si los datos cambiaron.
     await db.collection("meta").updateOne({ _id: "datos" }, { $set: { huella: HUELLA, fecha: new Date() } }, { upsert: true });

@@ -33,6 +33,10 @@ y dile exactamente qué comando correr o qué botón presionar.
   calificacion_google, num_resenas, latitud, longitud, precision_coord (exacta, aproximada, localidad,
   pendiente, no_aplica), fuente_coord, mapa_url, fotos_url, por_verificar (1/0), activo, fotos (arreglo vacío).
 - `*.sql`: versión MySQL original (solo referencia).
+- `base-de-datos/`: `esquemas.js` (validación $jsonSchema + índices, lo usa seed.js), `sierra_gorda.mongodb.js` (script completo
+  para mongosh, GENERADO con `node scripts/generar-script-bd.js`; regenerarlo si cambian los JSON o esquemas) y README del modelo.
+- Backend: API REST en `app/api/*` (ayudantes en `lib/api.js`, lista de endpoints y servicios en `lib/endpoints.js`),
+  documentada en la página `/backend`. `POST /api/sugerencias` guarda en la colección `sugerencias` (sin datos personales).
 - Hay que crear `scripts/seed.js` que cargue ambos JSON a Mongo (borra y vuelve a insertar; índice único en `lugares.codigo`).
   Correr con `node scripts/seed.js` usando `MONGODB_URI`.
 

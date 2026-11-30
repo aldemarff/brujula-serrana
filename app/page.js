@@ -5,6 +5,7 @@ import Contador from "@/components/Contador";
 import Montanas from "@/components/Montanas";
 import { CATEGORIAS, FONDOS_MUNICIPIO } from "@/lib/categorias";
 import {
+  elegirImperdibles,
   getLugares,
   getMunicipios,
   getRutas,
@@ -13,33 +14,6 @@ import {
   resumenMunicipios,
   tieneCoordenadas,
 } from "@/lib/datos";
-
-// "Imperdibles": atractivos verificados (naturales, misiones y otros), con la mejor
-// calificación primero, alternando municipios para que no salgan todos de uno solo.
-function elegirImperdibles(lugares, cuantos = 6) {
-  const candidatos = lugares
-    .filter(
-      (l) =>
-        ["Natural", "Misión", "Otro"].includes(l.categoria) &&
-        !l.por_verificar &&
-        l.precision_coord !== "no_aplica"
-    )
-    .sort(
-      (a, b) =>
-        (b.fotos?.length ? 1 : 0) - (a.fotos?.length ? 1 : 0) || // primero los que tienen foto
-        (b.calificacion_google ?? 0) - (a.calificacion_google ?? 0) ||
-        a.codigo.localeCompare(b.codigo)
-    );
-
-  const porMunicipio = {};
-  for (const l of candidatos) (porMunicipio[l.municipio] ??= []).push(l);
-  const colas = Object.values(porMunicipio);
-  const elegidos = [];
-  while (elegidos.length < cuantos && colas.some((c) => c.length)) {
-    for (const c of colas) if (c.length && elegidos.length < cuantos) elegidos.push(c.shift());
-  }
-  return elegidos;
-}
 
 export default async function Inicio() {
   const [municipios, lugares, rutas] = await Promise.all([getMunicipios(), getLugares(), getRutas()]);
@@ -139,12 +113,13 @@ export default async function Inicio() {
                 </div>
               </>
             );
-            return vacio ? (
-              <div key={m.prefijo} className={`muni muni-vacio ${m.imagen ? "con-foto" : ""}`} style={estilo}>
-                {contenido}
-              </div>
-            ) : (
-              <Link key={m.prefijo} className={`muni ${m.imagen ? "con-foto" : ""}`} href={`/municipio/${m.prefijo}`} style={estilo}>
+            return (
+              <Link
+                key={m.prefijo}
+                className={`muni ${vacio ? "muni-vacio" : ""} ${m.imagen ? "con-foto" : ""}`}
+                href={`/municipio/${m.prefijo}`}
+                style={estilo}
+              >
                 {contenido}
               </Link>
             );

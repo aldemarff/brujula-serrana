@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
 import Logo from "@/components/Logo";
@@ -38,6 +39,10 @@ export default async function RootLayout({ children }) {
           <div className="contenedor">
             <p>
               <strong>{NOMBRE_SITIO}</strong> · {SUBTITULO_SITIO}
+            </p>
+            <p className="pie-enlaces">
+              <Link href="/backend">Backend y servicios</Link> · <a href="/api">API</a> ·{" "}
+              <Link href="/acerca">Acerca del proyecto</Link>
             </p>
             <p className="pie-nota">
               La información marcada como “Por verificar” está pendiente de confirmación en campo. Mapas ©

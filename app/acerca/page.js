@@ -65,6 +65,11 @@ export default async function Acerca() {
             <b>Calidad de datos:</b> cada registro indica si está verificado y qué tan precisa es su ubicación (exacta,
             aproximada o de localidad).
           </li>
+          <li>
+            <b>Backend:</b> una API REST propia (<code>/api/lugares</code>, <code>/api/rutas</code>,{" "}
+            <code>/api/estadisticas</code>…) y la lista de servicios en la nube que usa el proyecto. Todo está explicado
+            en <Link href="/backend">Backend y servicios</Link>.
+          </li>
         </ul>
       </section>
 

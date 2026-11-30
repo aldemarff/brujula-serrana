@@ -6,6 +6,7 @@ import Tarjeta from "@/components/Tarjeta";
 import AccionesLugar from "@/components/AccionesLugar";
 import Galeria from "@/components/Galeria";
 import Clima from "@/components/Clima";
+import FormSugerencia from "@/components/FormSugerencia";
 import { estiloCategoria, TEXTO_PRECISION } from "@/lib/categorias";
 import {
   getLugar,
@@ -269,6 +270,7 @@ async function Ficha({ params }) {
           <p className="codigo-ficha">
             Código de inventario: <b>{lugar.codigo}</b>
           </p>
+          <FormSugerencia codigo={lugar.codigo} />
         </aside>
       </section>
     </>

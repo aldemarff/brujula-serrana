@@ -5,6 +5,7 @@ import Link from "next/link";
 import Mapa from "@/components/Mapa";
 import Tarjeta from "@/components/Tarjeta";
 import SelectOrden from "@/components/SelectOrden";
+import PortadaMunicipio from "@/components/PortadaMunicipio";
 import { CATEGORIAS, estiloCategoria, ordenCategoria } from "@/lib/categorias";
 import { getLugares, getMunicipios, nombresMunicipio, puntosMapa, tieneCoordenadas } from "@/lib/datos";
 
@@ -103,7 +104,10 @@ export default async function VistaExplorar({ prefijoFijo, filtros }) {
         )}
       </section>
 
-      <section className="contenedor filtros">
+      {prefijoFijo && muni && <PortadaMunicipio muni={muni} lugares={delMunicipio} nombres={nombres} />}
+
+      <section className="contenedor filtros" id="inventario">
+        {prefijoFijo && muni && <h2 className="titulo-inventario">Todo el inventario de {muni.nombre}</h2>}
         <form className="buscador buscador-chico" action={base} method="get" role="search">
           {Object.entries({ ...ocultos, orden: orden === "categoria" ? null : orden }).map(
             ([k, v]) => v && <input key={k} type="hidden" name={k} value={v} />
