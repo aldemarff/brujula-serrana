@@ -21,7 +21,7 @@ import { distanciaKm } from "@/lib/mapa-utils";
 
 // /lugar/JAL-010 → ficha de un lugar.
 
-// Generamos las 111 fichas por adelantado (HTML estático, carga instantánea).
+// Generamos todas las fichas por adelantado (HTML estático, carga instantánea).
 export async function generateStaticParams() {
   const lugares = await getLugares();
   return lugares.map((l) => ({ codigo: l.codigo }));

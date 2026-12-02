@@ -38,7 +38,7 @@ node scripts/generar-script-bd.js
 ## Modelo de datos
 
 ```
-municipios (5)                 lugares (111)                       rutas (5)
+municipios (5)                 lugares (139)                       rutas (6)
 ─────────────                  ─────────────                       ─────────
 prefijo  ◄─────────────────┐   codigo  (único, ej. JAL-010)  ◄──┐  id  (único, ej. cinco-misiones)
 nombre                     └── municipio  (prefijo)            │  nombre, resumen, modo (auto/pie)

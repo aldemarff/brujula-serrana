@@ -3,13 +3,13 @@
 //  Inventario Turístico de la Sierra Gorda de Querétaro
 // ---------------------------------------------------------------------
 //  Archivo GENERADO por scripts/generar-script-bd.js — no lo edites a mano.
-//  Generado: 2026-11-30
+//  Generado: 2026-12-02
 //
 //  Qué hace (equivale a un .sql con CREATE TABLE + INSERT):
 //    1. Borra la base "sierra_gorda" si ya existía.
 //    2. Crea las colecciones municipios, lugares, rutas y sugerencias,
 //       cada una con reglas de validación ($jsonSchema).
-//    3. Inserta 5 municipios, 111 lugares y 5 rutas.
+//    3. Inserta 5 municipios, 139 lugares y 6 rutas.
 //    4. Crea los índices (códigos únicos y búsqueda de texto en español).
 //
 //  Cómo correrlo (necesitas mongosh: https://www.mongodb.com/try/download/shell):
@@ -474,7 +474,7 @@ base.municipios.insertMany([
     "nombre": "Pinal de Amoles",
     "estado": "Querétaro",
     "prefijo": "PIN",
-    "lema": null,
+    "lema": "Puerta del Cielo: cascadas, cañones y mar de nubes",
     "imagen": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/ChurchPinalAmoles.JPG/960px-ChurchPinalAmoles.JPG",
     "imagen_credito": {
       "credito": "AlejandroLinaresGarcia",
@@ -4043,6 +4043,900 @@ base.lugares.insertMany([
     "mapa_url": "https://www.google.com/maps/search/?api=1&query=Campamento%20El%20Jabal%C3%AD%2C%20San%20Joaqu%C3%ADn",
     "fotos_url": null,
     "por_verificar": NumberInt(1),
+    "activo": NumberInt(1),
+    "fotos": []
+  },
+  {
+    "codigo": "PIN-001",
+    "municipio": "PIN",
+    "categoria": "Natural",
+    "subcategoria": "Cascada",
+    "nombre": "Cascada El Chuveje",
+    "localidad": "El Chuveje (a ~18 km de la cabecera rumbo a Jalpan)",
+    "descripcion": "Cascada de unos 30–35 m rodeada de álamos dentro de la Reserva de la Biosfera Sierra Gorda. Al pie forma una poza de agua cristalina donde se puede nadar. Se llega por un sendero plano y bien marcado.",
+    "datos_utiles": "Sendero de unos 2 km (≈30 min) desde el parque ecoturístico. En temporada de lluvias no es posible acercarse por la fuerza del agua. Hay campamento y cabañas cerca (El Chuveje, La Gitana). Fuentes: Turismo Municipal de Pinal de Amoles (pinaldeamoles.travel), consultado en diciembre de 2026; Secretaría de Turismo de Querétaro (queretaro.travel).",
+    "direccion": null,
+    "telefono": null,
+    "horario": "Lunes a domingo, 8:00–16:00 (Turismo Municipal, 2025)",
+    "costo": "$80 MXN por persona (Turismo Municipal, 2025)",
+    "entrada_gratuita": NumberInt(0),
+    "calificacion_google": null,
+    "num_resenas": null,
+    "latitud": 21.16177,
+    "longitud": -99.56128,
+    "precision_coord": "exacta",
+    "fuente_coord": "Cascada El Chuveje (OpenStreetMap)",
+    "mapa_url": "https://www.google.com/maps/search/?api=1&query=Cascada%20El%20Chuveje%2C%20Pinal%20de%20Amoles%2C%20Quer%C3%A9taro",
+    "fotos_url": null,
+    "por_verificar": NumberInt(0),
+    "activo": NumberInt(1),
+    "fotos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Cascada_Chuveje%2C_Sierra_Gorda%2C_Quer%C3%A9taro-_Chuveje_Waterfall%2C_Quer%C3%A9taro_%2824516066016%29.jpg/1280px-Cascada_Chuveje%2C_Sierra_Gorda%2C_Quer%C3%A9taro-_Chuveje_Waterfall%2C_Quer%C3%A9taro_%2824516066016%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Cascada_Chuveje%2C_Sierra_Gorda%2C_Quer%C3%A9taro-_Chuveje_Waterfall%2C_Quer%C3%A9taro_%2824516066016%29.jpg/500px-Cascada_Chuveje%2C_Sierra_Gorda%2C_Quer%C3%A9taro-_Chuveje_Waterfall%2C_Quer%C3%A9taro_%2824516066016%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "ancho": 1280,
+        "alto": 1920,
+        "credito": "Comisión Mexicana de Filmaciones from México D. F., México",
+        "licencia": "CC BY-SA 2.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Cascada_Chuveje,_Sierra_Gorda,_Quer%C3%A9taro-_Chuveje_Waterfall,_Quer%C3%A9taro_(24516066016).jpg",
+        "fuente": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Cascada_del_Chuveje_en_Oto%C3%B1o.jpg/1280px-Cascada_del_Chuveje_en_Oto%C3%B1o.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Cascada_del_Chuveje_en_Oto%C3%B1o.jpg/500px-Cascada_del_Chuveje_en_Oto%C3%B1o.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "ancho": 1280,
+        "alto": 960,
+        "credito": "A01376748 Eric",
+        "licencia": "CC BY-SA 4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Cascada_del_Chuveje_en_Oto%C3%B1o.jpg",
+        "fuente": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Cascada_del_chuveje%2C_Queretaro.jpg/1280px-Cascada_del_chuveje%2C_Queretaro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Cascada_del_chuveje%2C_Queretaro.jpg/500px-Cascada_del_chuveje%2C_Queretaro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "ancho": 1280,
+        "alto": 1920,
+        "credito": "Monica Andrea Ayala Remes",
+        "licencia": "CC BY-SA 4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Cascada_del_chuveje,_Queretaro.jpg",
+        "fuente": "Wikimedia Commons"
+      }
+    ]
+  },
+  {
+    "codigo": "PIN-002",
+    "municipio": "PIN",
+    "categoria": "Natural",
+    "subcategoria": "Mirador",
+    "nombre": "Mirador Cuatro Palos",
+    "localidad": "Ejido Cuatro Palos (a 12 km de la cabecera)",
+    "descripcion": "Mirador a unos 2,700 m de altura, famoso por el amanecer sobre el mar de nubes. Desde la cima se ven el Cerro de la Media Luna, la Misión de Bucareli, la Peña de Bernal y buena parte de la Sierra Gorda. Hay aves como el carpintero arlequín.",
+    "datos_utiles": "Desviación en el km 132+500 de la carretera federal 120 y unos 5 km de terracería hasta la comunidad, donde se contrata guía para subir. Llegar entre 5:00 y 6:00 para el amanecer, o acampar la noche anterior (≈$150 MXN). Estacionamiento gratuito; no hay baños ni tiendas: llevar abrigo y bajar la basura. Fuentes: Turismo Municipal de Pinal de Amoles (pinaldeamoles.travel), consultado en diciembre de 2026; Secretaría de Turismo de Querétaro (queretaro.travel).",
+    "direccion": null,
+    "telefono": "WhatsApp 441 248 1657 (mirador)",
+    "horario": "Lunes a viernes 5:30–17:30; sábado y domingo 5:00–17:30 (Turismo Municipal, 2025)",
+    "costo": "$130 MXN por persona: $100 de acceso + $30 de paso ejidal (Turismo Municipal, 2025)",
+    "entrada_gratuita": NumberInt(0),
+    "calificacion_google": null,
+    "num_resenas": null,
+    "latitud": 21.08033,
+    "longitud": -99.66208,
+    "precision_coord": "exacta",
+    "fuente_coord": "Mirador de Cuatro Palos (OpenStreetMap)",
+    "mapa_url": "https://www.google.com/maps/search/?api=1&query=Mirador%20Cuatro%20Palos%2C%20Pinal%20de%20Amoles%2C%20Quer%C3%A9taro",
+    "fotos_url": null,
+    "por_verificar": NumberInt(0),
+    "activo": NumberInt(1),
+    "fotos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Mirador_Cuatro_Palos%2C_Pina_de_Amoles%2C_Quer%C3%A9taro%2C_M%C3%A9xico.jpg/1280px-Mirador_Cuatro_Palos%2C_Pina_de_Amoles%2C_Quer%C3%A9taro%2C_M%C3%A9xico.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Mirador_Cuatro_Palos%2C_Pina_de_Amoles%2C_Quer%C3%A9taro%2C_M%C3%A9xico.jpg/500px-Mirador_Cuatro_Palos%2C_Pina_de_Amoles%2C_Quer%C3%A9taro%2C_M%C3%A9xico.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "ancho": 1280,
+        "alto": 960,
+        "credito": "Elisa.saga",
+        "licencia": "CC BY-SA 4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Mirador_Cuatro_Palos,_Pina_de_Amoles,_Quer%C3%A9taro,_M%C3%A9xico.jpg",
+        "fuente": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Cuatro_Palos%2C_Sierra_Gorda%2C_Quer%C3%A9taro_%2823915840303%29.jpg/1280px-Cuatro_Palos%2C_Sierra_Gorda%2C_Quer%C3%A9taro_%2823915840303%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Cuatro_Palos%2C_Sierra_Gorda%2C_Quer%C3%A9taro_%2823915840303%29.jpg/500px-Cuatro_Palos%2C_Sierra_Gorda%2C_Quer%C3%A9taro_%2823915840303%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "ancho": 1280,
+        "alto": 853,
+        "credito": "Comisión Mexicana de Filmaciones from México D. F., México",
+        "licencia": "CC BY-SA 2.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Cuatro_Palos,_Sierra_Gorda,_Quer%C3%A9taro_(23915840303).jpg",
+        "fuente": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Vista_desde_el_Mirador_Cuatro_Palos%2C_Quer%C3%A9taro%2C_M%C3%A9xico.jpg/1280px-Vista_desde_el_Mirador_Cuatro_Palos%2C_Quer%C3%A9taro%2C_M%C3%A9xico.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Vista_desde_el_Mirador_Cuatro_Palos%2C_Quer%C3%A9taro%2C_M%C3%A9xico.jpg/500px-Vista_desde_el_Mirador_Cuatro_Palos%2C_Quer%C3%A9taro%2C_M%C3%A9xico.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "ancho": 1280,
+        "alto": 960,
+        "credito": "LRuschke",
+        "licencia": "CC BY-SA 4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Vista_desde_el_Mirador_Cuatro_Palos,_Quer%C3%A9taro,_M%C3%A9xico.jpg",
+        "fuente": "Wikimedia Commons"
+      }
+    ]
+  },
+  {
+    "codigo": "PIN-003",
+    "municipio": "PIN",
+    "categoria": "Natural",
+    "subcategoria": "Río / senderismo",
+    "nombre": "Río Escanela y Puente de Dios",
+    "localidad": "Río Escanela",
+    "descripcion": "Sendero de unos 2–3 km junto al río Escanela, de aguas verde-turquesa entre álamos, orquídeas y bromelias. Cruza el estrecho Cañón de la Angostura, con paredes de más de 50 m, y termina en el Puente de Dios: una gruta con pozas y estalactitas por donde gotea el agua.",
+    "datos_utiles": "Carretera federal 120 hasta el km 155 y luego unos 5 km de terracería (conviene camioneta o tour con guía certificado). Caminata de ≈30–35 min; solo se nada en el espacio autorizado (agua fría). Sin señal de celular. Prohibido volar drones y llevar bocinas; usar bloqueador biodegradable. En lluvias, si el río crece, no se hace el recorrido. Hay camping con sanitarios, regaderas y asadores. Fuentes: Turismo Municipal de Pinal de Amoles (pinaldeamoles.travel), consultado en diciembre de 2026; Secretaría de Turismo de Querétaro (queretaro.travel).",
+    "direccion": null,
+    "telefono": "WhatsApp 441 265 8026 (Río Escanela – Puente de Dios)",
+    "horario": "Lunes a domingo, 8:00–16:00 (Turismo Municipal, 2025)",
+    "costo": "$120 MXN por persona, cuota de conservación (Turismo Municipal, 2025)",
+    "entrada_gratuita": NumberInt(0),
+    "calificacion_google": null,
+    "num_resenas": null,
+    "latitud": 21.18597,
+    "longitud": -99.6125,
+    "precision_coord": "exacta",
+    "fuente_coord": "Puente de Dios (OpenStreetMap); la entrada al parque está en 21.19679, -99.60546",
+    "mapa_url": "https://www.google.com/maps/search/?api=1&query=Puente%20de%20Dios%20R%C3%ADo%20Escanela%2C%20Pinal%20de%20Amoles%2C%20Quer%C3%A9taro",
+    "fotos_url": null,
+    "por_verificar": NumberInt(0),
+    "activo": NumberInt(1),
+    "fotos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Puente_de_Dios%2C_Pinal_de_amoles%2C_Qro_%286028141444%29.jpg/1280px-Puente_de_Dios%2C_Pinal_de_amoles%2C_Qro_%286028141444%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Puente_de_Dios%2C_Pinal_de_amoles%2C_Qro_%286028141444%29.jpg/500px-Puente_de_Dios%2C_Pinal_de_amoles%2C_Qro_%286028141444%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "ancho": 1280,
+        "alto": 752,
+        "credito": "Carlos Adampol Galindo from DF, México",
+        "licencia": "CC BY-SA 2.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Puente_de_Dios,_Pinal_de_amoles,_Qro_(6028141444).jpg",
+        "fuente": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Puente_de_Dios%2C_Pinal_de_Amoles.jpg/1280px-Puente_de_Dios%2C_Pinal_de_Amoles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Puente_de_Dios%2C_Pinal_de_Amoles.jpg/500px-Puente_de_Dios%2C_Pinal_de_Amoles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "ancho": 1280,
+        "alto": 854,
+        "credito": "Asomarte",
+        "licencia": "CC BY-SA 4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Puente_de_Dios,_Pinal_de_Amoles.jpg",
+        "fuente": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/R%C3%ADo_Escanela_-_Reserva_de_la_Biosfera_Sierra_Gorda_de_Quer%C3%A9taro_%28M%C3%A9xico%29.jpg/1280px-R%C3%ADo_Escanela_-_Reserva_de_la_Biosfera_Sierra_Gorda_de_Quer%C3%A9taro_%28M%C3%A9xico%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/R%C3%ADo_Escanela_-_Reserva_de_la_Biosfera_Sierra_Gorda_de_Quer%C3%A9taro_%28M%C3%A9xico%29.jpg/500px-R%C3%ADo_Escanela_-_Reserva_de_la_Biosfera_Sierra_Gorda_de_Quer%C3%A9taro_%28M%C3%A9xico%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "ancho": 1280,
+        "alto": 1707,
+        "credito": "Juan Carlos Fonseca Mata",
+        "licencia": "CC BY-SA 4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:R%C3%ADo_Escanela_-_Reserva_de_la_Biosfera_Sierra_Gorda_de_Quer%C3%A9taro_(M%C3%A9xico).jpg",
+        "fuente": "Wikimedia Commons"
+      }
+    ]
+  },
+  {
+    "codigo": "PIN-004",
+    "municipio": "PIN",
+    "categoria": "Natural",
+    "subcategoria": "Cañón",
+    "nombre": "Cañón del Infiernillo",
+    "localidad": "Cerca de El Sáuz de Guadalupe",
+    "descripcion": "Cañón de paredes rocosas de cientos de metros, para cañonismo extremo: al menos 13 descensos en rappel (el más alto de unos 35 m), pozas y saltos de hasta 15 m. El recorrido dura de 5 a 6 horas.",
+    "datos_utiles": "Solo con operadoras de turismo de aventura y guías expertos. Se puede acampar en El Sáuz de Guadalupe. Costos y horarios dependen de la operadora. Fuentes: Turismo Municipal de Pinal de Amoles (pinaldeamoles.travel), consultado en diciembre de 2026; Secretaría de Turismo de Querétaro (queretaro.travel).",
+    "direccion": null,
+    "telefono": null,
+    "horario": null,
+    "costo": null,
+    "entrada_gratuita": null,
+    "calificacion_google": null,
+    "num_resenas": null,
+    "latitud": 21.2311,
+    "longitud": -99.62895,
+    "precision_coord": "aproximada",
+    "fuente_coord": "Cañón del Infiernillo (OpenStreetMap, punto de referencia)",
+    "mapa_url": "https://www.google.com/maps/search/?api=1&query=Ca%C3%B1%C3%B3n%20del%20Infiernillo%2C%20Pinal%20de%20Amoles%2C%20Quer%C3%A9taro",
+    "fotos_url": null,
+    "por_verificar": NumberInt(1),
+    "activo": NumberInt(1),
+    "fotos": []
+  },
+  {
+    "codigo": "PIN-005",
+    "municipio": "PIN",
+    "categoria": "Natural",
+    "subcategoria": "Cascada",
+    "nombre": "Cascada El Salto y sus 359 escalones",
+    "localidad": "San Pedro Escanela",
+    "descripcion": "Cascada de unos 35 m que forma una poza al pie. Para llegar hay que bajar 359 escalones. Buen lugar para senderismo y fotografía.",
+    "datos_utiles": "Horario y costo por confirmar con la comunidad o con Turismo Municipal. Fuente: Turismo Municipal de Pinal de Amoles (pinaldeamoles.travel), consultado en diciembre de 2026.",
+    "direccion": null,
+    "telefono": null,
+    "horario": null,
+    "costo": null,
+    "entrada_gratuita": null,
+    "calificacion_google": null,
+    "num_resenas": null,
+    "latitud": 21.12376,
+    "longitud": -99.52835,
+    "precision_coord": "localidad",
+    "fuente_coord": "Centro de la localidad San Pedro Escanela (OpenStreetMap)",
+    "mapa_url": "https://www.google.com/maps/search/?api=1&query=Cascada%20El%20Salto%20y%20sus%20359%20escalones%2C%20Pinal%20de%20Amoles%2C%20Quer%C3%A9taro",
+    "fotos_url": null,
+    "por_verificar": NumberInt(1),
+    "activo": NumberInt(1),
+    "fotos": []
+  },
+  {
+    "codigo": "PIN-006",
+    "municipio": "PIN",
+    "categoria": "Natural",
+    "subcategoria": "Cueva",
+    "nombre": "Cueva de los Riscos",
+    "localidad": "A 3 km de Huajales",
+    "descripcion": "Cueva amplia a la que se baja por un descenso pedregoso hasta una explanada de arena. En el centro hay un montículo desde donde se ven riscos, una roca con forma de púlpito y otra conocida como «el campanario». El sendero cruza un bosque de órganos y biznagas.",
+    "datos_utiles": "Reservar antes y avisar al subdelegado de Huajales para que un guía local acompañe (o ir con tour operador). Costo: confirmar directamente. Fuente: Turismo Municipal de Pinal de Amoles (pinaldeamoles.travel), consultado en diciembre de 2026.",
+    "direccion": null,
+    "telefono": "Reservas: 441 122 7636 o 441 151 5331",
+    "horario": "Lunes a domingo, 8:00–14:00 (Turismo Municipal, 2025)",
+    "costo": null,
+    "entrada_gratuita": null,
+    "calificacion_google": null,
+    "num_resenas": null,
+    "latitud": 21.19623,
+    "longitud": -99.5164,
+    "precision_coord": "exacta",
+    "fuente_coord": "Cueva de los Riscos (OpenStreetMap)",
+    "mapa_url": "https://www.google.com/maps/search/?api=1&query=Cueva%20de%20los%20Riscos%2C%20Pinal%20de%20Amoles%2C%20Quer%C3%A9taro",
+    "fotos_url": null,
+    "por_verificar": NumberInt(0),
+    "activo": NumberInt(1),
+    "fotos": []
+  },
+  {
+    "codigo": "PIN-007",
+    "municipio": "PIN",
+    "categoria": "Natural",
+    "subcategoria": "Cueva",
+    "nombre": "Cueva del Judío",
+    "localidad": "Antes de llegar a la cabecera de Pinal de Amoles",
+    "descripcion": "Cueva con estalactitas y estalagmitas. Se llega por una caminata de unos 2.7 km ida y vuelta, con 170 m de desnivel.",
+    "datos_utiles": "Llevar ropa cómoda, buen calzado y linterna. Mejor época: octubre a marzo. La fuente indica «lunes a domingo» pero también «miércoles cerrado»: confirmar. Fuente: Turismo Municipal de Pinal de Amoles (pinaldeamoles.travel), consultado en diciembre de 2026.",
+    "direccion": null,
+    "telefono": "WhatsApp 441 152 2191 (Campestre Pinal)",
+    "horario": "5:00–17:00, miércoles cerrado (Turismo Municipal, 2025)",
+    "costo": "$90 MXN por persona (Turismo Municipal, 2025)",
+    "entrada_gratuita": NumberInt(0),
+    "calificacion_google": null,
+    "num_resenas": null,
+    "latitud": null,
+    "longitud": null,
+    "precision_coord": "pendiente",
+    "fuente_coord": null,
+    "mapa_url": "https://www.google.com/maps/search/?api=1&query=Cueva%20del%20Jud%C3%ADo%2C%20Pinal%20de%20Amoles%2C%20Quer%C3%A9taro",
+    "fotos_url": null,
+    "por_verificar": NumberInt(1),
+    "activo": NumberInt(1),
+    "fotos": []
+  },
+  {
+    "codigo": "PIN-008",
+    "municipio": "PIN",
+    "categoria": "Natural",
+    "subcategoria": "Mirador",
+    "nombre": "Mirador de Cristal (Peña de las Guacamayas)",
+    "localidad": "Detrás de Puerta del Cielo, sobre la carretera federal 120",
+    "descripcion": "Plataforma con piso de cristal que sale sobre un abismo de más de 140 m de caída libre, a más de 2,600 m de altura.",
+    "datos_utiles": "Fuente: Turismo Municipal de Pinal de Amoles (pinaldeamoles.travel), consultado en diciembre de 2026.",
+    "direccion": null,
+    "telefono": "WhatsApp 441 152 2191 (Campestre Pinal)",
+    "horario": "5:00–17:00, miércoles cerrado (Turismo Municipal, 2025)",
+    "costo": "$90 MXN por persona (Turismo Municipal, 2025)",
+    "entrada_gratuita": NumberInt(0),
+    "calificacion_google": null,
+    "num_resenas": null,
+    "latitud": 21.11301,
+    "longitud": -99.62456,
+    "precision_coord": "aproximada",
+    "fuente_coord": "Mirador Peña de las Guacamayas (OpenStreetMap)",
+    "mapa_url": "https://www.google.com/maps/search/?api=1&query=Mirador%20de%20Cristal%20(Pe%C3%B1a%20de%20las%20Guacamayas)%2C%20Pinal%20de%20Amoles%2C%20Quer%C3%A9taro",
+    "fotos_url": null,
+    "por_verificar": NumberInt(0),
+    "activo": NumberInt(1),
+    "fotos": []
+  },
+  {
+    "codigo": "PIN-009",
+    "municipio": "PIN",
+    "categoria": "Natural",
+    "subcategoria": "Mirador",
+    "nombre": "Puerta del Cielo",
+    "localidad": "Carretera federal 120 San Juan del Río–Xilitla",
+    "descripcion": "El punto más alto de la carretera en Querétaro y la entrada a la Sierra Gorda. Con frecuencia la niebla cubre el camino y desde aquí se ven las nubes entre las montañas.",
+    "datos_utiles": "Es un punto sobre la carretera: manejar con precaución, sobre todo con niebla. Fuentes: Turismo Municipal de Pinal de Amoles (pinaldeamoles.travel), consultado en diciembre de 2026; Secretaría de Turismo de Querétaro (queretaro.travel).",
+    "direccion": null,
+    "telefono": null,
+    "horario": null,
+    "costo": null,
+    "entrada_gratuita": null,
+    "calificacion_google": null,
+    "num_resenas": null,
+    "latitud": 21.12683,
+    "longitud": -99.63753,
+    "precision_coord": "exacta",
+    "fuente_coord": "Puerta del Cielo (OpenStreetMap)",
+    "mapa_url": "https://www.google.com/maps/search/?api=1&query=Puerta%20del%20Cielo%2C%20Pinal%20de%20Amoles%2C%20Quer%C3%A9taro",
+    "fotos_url": null,
+    "por_verificar": NumberInt(0),
+    "activo": NumberInt(1),
+    "fotos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Puerta_del_Cielo%2C_carretera_Jalpan_de_Serra_-_San_Juan_del_Rio.jpg/1280px-Puerta_del_Cielo%2C_carretera_Jalpan_de_Serra_-_San_Juan_del_Rio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Puerta_del_Cielo%2C_carretera_Jalpan_de_Serra_-_San_Juan_del_Rio.jpg/500px-Puerta_del_Cielo%2C_carretera_Jalpan_de_Serra_-_San_Juan_del_Rio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "ancho": 1280,
+        "alto": 813,
+        "credito": "Rodrigo González Grasa",
+        "licencia": "CC BY-SA 4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Puerta_del_Cielo,_carretera_Jalpan_de_Serra_-_San_Juan_del_Rio.jpg",
+        "fuente": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Puerta_del_Cielo%2C_Pinal_de_Amoles%2C_Qro.jpg/1280px-Puerta_del_Cielo%2C_Pinal_de_Amoles%2C_Qro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Puerta_del_Cielo%2C_Pinal_de_Amoles%2C_Qro.jpg/500px-Puerta_del_Cielo%2C_Pinal_de_Amoles%2C_Qro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "ancho": 1280,
+        "alto": 960,
+        "credito": "Renata Frias",
+        "licencia": "CC BY-SA 4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Puerta_del_Cielo,_Pinal_de_Amoles,_Qro.jpg",
+        "fuente": "Wikimedia Commons"
+      }
+    ]
+  },
+  {
+    "codigo": "PIN-010",
+    "municipio": "PIN",
+    "categoria": "Natural",
+    "subcategoria": "Bosque / senderismo",
+    "nombre": "El Cedral",
+    "localidad": "El Cedral (a ~4 km de la parada El Llano de San Francisco)",
+    "descripcion": "Bosque de niebla a unos 2,650 m de altura, con un sendero de ≈4 km. En la región se han registrado más de 200 especies de aves y aquí vive el ajolote de la Sierra Gorda (Ambystoma velasci).",
+    "datos_utiles": "Tiene estacionamiento, taquilla, señalización y zona de acampar. Prohibido meterse al agua para no dañar el hábitat del ajolote. Mejor época para ver niebla: verano y principios de otoño. Precio por confirmar en taquilla. Fuentes: Turismo Municipal de Pinal de Amoles (pinaldeamoles.travel), consultado en diciembre de 2026; Secretaría de Turismo de Querétaro (queretaro.travel).",
+    "direccion": null,
+    "telefono": null,
+    "horario": null,
+    "costo": null,
+    "entrada_gratuita": null,
+    "calificacion_google": null,
+    "num_resenas": null,
+    "latitud": null,
+    "longitud": null,
+    "precision_coord": "pendiente",
+    "fuente_coord": null,
+    "mapa_url": "https://www.google.com/maps/search/?api=1&query=El%20Cedral%2C%20Pinal%20de%20Amoles%2C%20Quer%C3%A9taro",
+    "fotos_url": null,
+    "por_verificar": NumberInt(1),
+    "activo": NumberInt(1),
+    "fotos": []
+  },
+  {
+    "codigo": "PIN-011",
+    "municipio": "PIN",
+    "categoria": "Natural",
+    "subcategoria": "Área natural protegida",
+    "nombre": "Santuario de la Guacamaya Verde",
+    "localidad": "El Sáuz de Guadalupe (Cañón del Infiernillo)",
+    "descripcion": "Refugio de la guacamaya verde (Ara militaris), especie en peligro de extinción. Se puede hacer senderismo y observación de aves entre paisajes de aguas turquesa.",
+    "datos_utiles": "Mejor época: temporada seca, de octubre a marzo. Seguir las indicaciones de los guías locales. Fuente: Turismo Municipal de Pinal de Amoles (pinaldeamoles.travel), consultado en diciembre de 2026.",
+    "direccion": null,
+    "telefono": null,
+    "horario": null,
+    "costo": null,
+    "entrada_gratuita": null,
+    "calificacion_google": null,
+    "num_resenas": null,
+    "latitud": 21.23695,
+    "longitud": -99.60905,
+    "precision_coord": "localidad",
+    "fuente_coord": "Centro de la localidad Sauz de Guadalupe (OpenStreetMap)",
+    "mapa_url": "https://www.google.com/maps/search/?api=1&query=Santuario%20de%20la%20Guacamaya%20Verde%2C%20Pinal%20de%20Amoles%2C%20Quer%C3%A9taro",
+    "fotos_url": null,
+    "por_verificar": NumberInt(1),
+    "activo": NumberInt(1),
+    "fotos": []
+  },
+  {
+    "codigo": "PIN-012",
+    "municipio": "PIN",
+    "categoria": "Misión",
+    "subcategoria": "Misión franciscana",
+    "nombre": "Misión y Ex convento de Bucareli",
+    "localidad": "Bucareli",
+    "descripcion": "Misión franciscana de la Purísima Concepción de Bucareli, fundada a fines del siglo XVIII por fray Juan Guadalupe Soriano. Conserva patios con arquería, celdas, capilla, sacristía y un templo que quedó inconcluso. Alberga un museo comunitario con piezas prehispánicas, de minería y una biblioteca de teología.",
+    "datos_utiles": "Desviación en el km 135 de la carretera federal 120 y unos 20 km de terracería (mejor vehículo alto). El sitio está en parte en ruinas y no tiene servicios. Solo efectivo: no hay cajeros. Las fuentes dan 1797 como año de fundación, aunque algunas guías dicen 1750. Fuentes: Turismo Municipal de Pinal de Amoles (pinaldeamoles.travel), consultado en diciembre de 2026; Wikipedia.",
+    "direccion": null,
+    "telefono": null,
+    "horario": "Lunes a domingo, 10:00–17:00 (Turismo Municipal, 2025)",
+    "costo": "$20 MXN por persona, solo efectivo (Turismo Municipal, 2025)",
+    "entrada_gratuita": NumberInt(0),
+    "calificacion_google": null,
+    "num_resenas": null,
+    "latitud": 21.03718,
+    "longitud": -99.61473,
+    "precision_coord": "exacta",
+    "fuente_coord": "Museo Comunitario Ex convento de Bucareli (OpenStreetMap)",
+    "mapa_url": "https://www.google.com/maps/search/?api=1&query=Ex%20convento%20de%20Bucareli%2C%20Pinal%20de%20Amoles%2C%20Quer%C3%A9taro",
+    "fotos_url": null,
+    "por_verificar": NumberInt(0),
+    "activo": NumberInt(1),
+    "fotos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Misi%C3%B3n_de_Bucareli%2C_Sierra_Gorda%2C_Quer%C3%A9taro_%2824460317111%29.jpg/1280px-Misi%C3%B3n_de_Bucareli%2C_Sierra_Gorda%2C_Quer%C3%A9taro_%2824460317111%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Misi%C3%B3n_de_Bucareli%2C_Sierra_Gorda%2C_Quer%C3%A9taro_%2824460317111%29.jpg/500px-Misi%C3%B3n_de_Bucareli%2C_Sierra_Gorda%2C_Quer%C3%A9taro_%2824460317111%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "ancho": 1280,
+        "alto": 853,
+        "credito": "Comisión Mexicana de Filmaciones from México D. F., México",
+        "licencia": "CC BY-SA 2.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Misi%C3%B3n_de_Bucareli,_Sierra_Gorda,_Quer%C3%A9taro_(24460317111).jpg",
+        "fuente": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Ex-convento_Franciscano_de_Bucareli_en_Pinal_de_Amoles.jpg/1280px-Ex-convento_Franciscano_de_Bucareli_en_Pinal_de_Amoles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Ex-convento_Franciscano_de_Bucareli_en_Pinal_de_Amoles.jpg/500px-Ex-convento_Franciscano_de_Bucareli_en_Pinal_de_Amoles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "ancho": 1280,
+        "alto": 960,
+        "credito": "Mko xro",
+        "licencia": "CC BY-SA 3.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Ex-convento_Franciscano_de_Bucareli_en_Pinal_de_Amoles.jpg",
+        "fuente": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Las_campanas_de_Bucareli.jpg/1280px-Las_campanas_de_Bucareli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Las_campanas_de_Bucareli.jpg/500px-Las_campanas_de_Bucareli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "ancho": 1280,
+        "alto": 853,
+        "credito": "El Cristo",
+        "licencia": "CC BY-SA 3.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Las_campanas_de_Bucareli.jpg",
+        "fuente": "Wikimedia Commons"
+      }
+    ]
+  },
+  {
+    "codigo": "PIN-013",
+    "municipio": "PIN",
+    "categoria": "Otro",
+    "subcategoria": "Museo",
+    "nombre": "Museo Comunitario «Gral. Tomás Mejía» y Ajolotario",
+    "localidad": "Pinal de Amoles (centro)",
+    "descripcion": "Museo con piezas desde la prehistoria hasta hoy: paleontología local, objetos prehispánicos, la época de las misiones y la minería. En el segundo piso está el ajolotario, donde se conserva y exhibe al ajolote endémico de la Sierra Gorda (Ambystoma velasci).",
+    "datos_utiles": "Lleva el nombre del general Tomás Mejía, nacido en Bucareli. Correo: museocpinal@gmail.com. Fuentes: Turismo Municipal de Pinal de Amoles (pinaldeamoles.travel), consultado en diciembre de 2026; Secretaría de Turismo de Querétaro (queretaro.travel).",
+    "direccion": "Calle Mariano Escobedo S/N, esq. 20 de Noviembre, Barrio Ojo de Agua, Centro, 76300 Pinal de Amoles, Qro.",
+    "telefono": "441 688 0200",
+    "horario": "Martes a domingo, 11:00–19:00 (Turismo Municipal, 2025)",
+    "costo": "Entrada libre (Turismo Municipal, 2025)",
+    "entrada_gratuita": NumberInt(1),
+    "calificacion_google": null,
+    "num_resenas": null,
+    "latitud": 21.13436,
+    "longitud": -99.62746,
+    "precision_coord": "exacta",
+    "fuente_coord": "Museo Comunitario General Tomás Mejía (OpenStreetMap)",
+    "mapa_url": "https://www.google.com/maps/search/?api=1&query=Museo%20Comunitario%20%C2%ABGral.%20Tom%C3%A1s%20Mej%C3%ADa%C2%BB%20y%20Ajolotario%2C%20Pinal%20de%20Amoles%2C%20Quer%C3%A9taro",
+    "fotos_url": null,
+    "por_verificar": NumberInt(0),
+    "activo": NumberInt(1),
+    "fotos": []
+  },
+  {
+    "codigo": "PIN-014",
+    "municipio": "PIN",
+    "categoria": "Otro",
+    "subcategoria": "Monumento",
+    "nombre": "Parroquia de San José",
+    "localidad": "Pinal de Amoles (centro)",
+    "descripcion": "Templo construido entre 1768 y 1771; su primera misa fue el 3 de abril de 1771. Casi todo su interior (pisos, techos y paredes) está recubierto de madera.",
+    "datos_utiles": "La sacristía y la parte trasera son de hacia 1773. Es un templo en uso: visitar con respeto, fuera de las celebraciones. Fuente: Turismo Municipal de Pinal de Amoles (pinaldeamoles.travel), consultado en diciembre de 2026.",
+    "direccion": null,
+    "telefono": null,
+    "horario": null,
+    "costo": null,
+    "entrada_gratuita": NumberInt(1),
+    "calificacion_google": null,
+    "num_resenas": null,
+    "latitud": 21.13463,
+    "longitud": -99.62532,
+    "precision_coord": "exacta",
+    "fuente_coord": "Parroquia de San José Pinal de Amoles (OpenStreetMap)",
+    "mapa_url": "https://www.google.com/maps/search/?api=1&query=Parroquia%20de%20San%20Jos%C3%A9%2C%20Pinal%20de%20Amoles%2C%20Quer%C3%A9taro",
+    "fotos_url": null,
+    "por_verificar": NumberInt(0),
+    "activo": NumberInt(1),
+    "fotos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Parroquia_de_San_Jos%C3%A9_%28Pinal_de_Amoles%2C_Quer%C3%A9taro%29.jpg/1280px-Parroquia_de_San_Jos%C3%A9_%28Pinal_de_Amoles%2C_Quer%C3%A9taro%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Parroquia_de_San_Jos%C3%A9_%28Pinal_de_Amoles%2C_Quer%C3%A9taro%29.jpg/500px-Parroquia_de_San_Jos%C3%A9_%28Pinal_de_Amoles%2C_Quer%C3%A9taro%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "ancho": 1280,
+        "alto": 853,
+        "credito": "Juan Carlos Fonseca Mata",
+        "licencia": "CC BY-SA 4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Parroquia_de_San_Jos%C3%A9_(Pinal_de_Amoles,_Quer%C3%A9taro).jpg",
+        "fuente": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Torre_de_la_Parroquia_de_San_Jos%C3%A9_-_Pinal_de_Amoles%2C_Quer%C3%A9taro.jpg/1280px-Torre_de_la_Parroquia_de_San_Jos%C3%A9_-_Pinal_de_Amoles%2C_Quer%C3%A9taro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Torre_de_la_Parroquia_de_San_Jos%C3%A9_-_Pinal_de_Amoles%2C_Quer%C3%A9taro.jpg/500px-Torre_de_la_Parroquia_de_San_Jos%C3%A9_-_Pinal_de_Amoles%2C_Quer%C3%A9taro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "ancho": 1280,
+        "alto": 865,
+        "credito": "Juan Carlos Fonseca Mata",
+        "licencia": "CC BY-SA 4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Torre_de_la_Parroquia_de_San_Jos%C3%A9_-_Pinal_de_Amoles,_Quer%C3%A9taro.jpg",
+        "fuente": "Wikimedia Commons"
+      }
+    ]
+  },
+  {
+    "codigo": "PIN-015",
+    "municipio": "PIN",
+    "categoria": "Otro",
+    "subcategoria": "Museo",
+    "nombre": "Museo Comunitario Real y Minas de las Escanelas",
+    "localidad": "San Pedro Escanela",
+    "descripcion": "Museo junto al templo parroquial de San Pedro Escanela, pueblo minero fundado en 1599. Exhibe piezas de paleontología y arqueología y documentos históricos de la región.",
+    "datos_utiles": "Horario y costo por confirmar. Fuente: Turismo Municipal de Pinal de Amoles (pinaldeamoles.travel), consultado en diciembre de 2026.",
+    "direccion": null,
+    "telefono": null,
+    "horario": null,
+    "costo": null,
+    "entrada_gratuita": null,
+    "calificacion_google": null,
+    "num_resenas": null,
+    "latitud": 21.12405,
+    "longitud": -99.52685,
+    "precision_coord": "exacta",
+    "fuente_coord": "Museo Comunitario Real y Minas de las Escanelas (OpenStreetMap)",
+    "mapa_url": "https://www.google.com/maps/search/?api=1&query=Museo%20Comunitario%20Real%20y%20Minas%20de%20las%20Escanelas%2C%20Pinal%20de%20Amoles%2C%20Quer%C3%A9taro",
+    "fotos_url": null,
+    "por_verificar": NumberInt(1),
+    "activo": NumberInt(1),
+    "fotos": []
+  },
+  {
+    "codigo": "PIN-016",
+    "municipio": "PIN",
+    "categoria": "Otro",
+    "subcategoria": "Monumento",
+    "nombre": "Parroquia de San Pedro Escanela",
+    "localidad": "San Pedro Escanela",
+    "descripcion": "La primera iglesia se levantó a inicios del siglo XVII y fue destruida en el siglo XIX; el templo actual se reconstruyó a partir de 1892 y se terminó en 1925. Según la tradición local, tapa la entrada de una antigua mina de oro.",
+    "datos_utiles": "Está junto al Museo Comunitario Real y Minas de las Escanelas. Fuente: Turismo Municipal de Pinal de Amoles (pinaldeamoles.travel), consultado en diciembre de 2026.",
+    "direccion": null,
+    "telefono": null,
+    "horario": null,
+    "costo": null,
+    "entrada_gratuita": NumberInt(1),
+    "calificacion_google": null,
+    "num_resenas": null,
+    "latitud": 21.12405,
+    "longitud": -99.52685,
+    "precision_coord": "aproximada",
+    "fuente_coord": "Junto al Museo Real y Minas de las Escanelas (OpenStreetMap)",
+    "mapa_url": "https://www.google.com/maps/search/?api=1&query=Parroquia%20de%20San%20Pedro%20Escanela%2C%20Pinal%20de%20Amoles%2C%20Quer%C3%A9taro",
+    "fotos_url": null,
+    "por_verificar": NumberInt(1),
+    "activo": NumberInt(1),
+    "fotos": []
+  },
+  {
+    "codigo": "PIN-017",
+    "municipio": "PIN",
+    "categoria": "Prestador de servicios",
+    "subcategoria": "Centro ecoturístico",
+    "nombre": "Campamento Rivera del Río – Bucareli Extremo",
+    "localidad": "Bucareli",
+    "descripcion": "Circuito de tirolesas de 10 km con 9 tirolesas sobre el río Extoraz; cruza un cañón de casi 50 m de profundidad con 2 puentes colgantes. La primera tirolesa pasa cerca del ex convento de Bucareli. También tiene cabañas.",
+    "datos_utiles": "WhatsApp: 441 445 2134. Correo: campriveradelrio@gmail.com. Reservar por teléfono. Fuentes: Turismo Municipal de Pinal de Amoles (pinaldeamoles.travel), consultado en diciembre de 2026; Secretaría de Turismo de Querétaro (queretaro.travel).",
+    "direccion": null,
+    "telefono": "441 276 6746 / 441 276 6745",
+    "horario": "Lunes a domingo, 9:00–19:00 (Turismo Municipal, 2025)",
+    "costo": "$400 a $700 MXN por persona, según el circuito (Turismo Municipal, 2025)",
+    "entrada_gratuita": NumberInt(0),
+    "calificacion_google": null,
+    "num_resenas": null,
+    "latitud": 21.0406,
+    "longitud": -99.61401,
+    "precision_coord": "localidad",
+    "fuente_coord": "Centro de la localidad Bucareli (OpenStreetMap)",
+    "mapa_url": "https://www.google.com/maps/search/?api=1&query=Campamento%20Rivera%20del%20R%C3%ADo%20%E2%80%93%20Bucareli%20Extremo%2C%20Pinal%20de%20Amoles%2C%20Quer%C3%A9taro",
+    "fotos_url": null,
+    "por_verificar": NumberInt(0),
+    "activo": NumberInt(1),
+    "fotos": []
+  },
+  {
+    "codigo": "PIN-018",
+    "municipio": "PIN",
+    "categoria": "Prestador de servicios",
+    "subcategoria": "Campamento",
+    "nombre": "Campamento Derramadero de Bucareli",
+    "localidad": "Derramadero de Bucareli (a ~15 min del centro)",
+    "descripcion": "Campamento entre la niebla con tirolesa de 320 m a 80 m de altura, gotcha, tiro al blanco y rutas de caminata de hasta 17 km. Tiene zona para tiendas de campaña, cabañas y cocina de leña.",
+    "datos_utiles": "La comunidad no tiene señal de celular ni internet. Precios por confirmar. Fuente: México Desconocido.",
+    "direccion": null,
+    "telefono": null,
+    "horario": null,
+    "costo": null,
+    "entrada_gratuita": null,
+    "calificacion_google": null,
+    "num_resenas": null,
+    "latitud": 21.10884,
+    "longitud": -99.64117,
+    "precision_coord": "localidad",
+    "fuente_coord": "Centro de la localidad Derramadero de Bucareli (OpenStreetMap)",
+    "mapa_url": "https://www.google.com/maps/search/?api=1&query=Campamento%20Derramadero%20de%20Bucareli%2C%20Pinal%20de%20Amoles%2C%20Quer%C3%A9taro",
+    "fotos_url": null,
+    "por_verificar": NumberInt(1),
+    "activo": NumberInt(1),
+    "fotos": []
+  },
+  {
+    "codigo": "PIN-019",
+    "municipio": "PIN",
+    "categoria": "Prestador de servicios",
+    "subcategoria": "Información turística",
+    "nombre": "Turismo Municipal de Pinal de Amoles",
+    "localidad": "Pinal de Amoles (centro)",
+    "descripcion": "Oficina de información turística del municipio: orientación sobre atractivos, hospedajes certificados y guías acreditados.",
+    "datos_utiles": "Sitio: pinaldeamoles.travel · Correo: hola@pinaldeamoles.travel · Facebook: turismopinaldeamoles. Fuente: Secretaría de Turismo de Querétaro (queretaro.travel).",
+    "direccion": "Calle Miguel Hidalgo, Col. Centro, Edificio Casa de Cultura, Pinal de Amoles, Qro.",
+    "telefono": "441 118 3747",
+    "horario": null,
+    "costo": null,
+    "entrada_gratuita": null,
+    "calificacion_google": null,
+    "num_resenas": null,
+    "latitud": 21.13562,
+    "longitud": -99.6262,
+    "precision_coord": "localidad",
+    "fuente_coord": "Centro de la localidad Pinal de Amoles (OpenStreetMap)",
+    "mapa_url": "https://www.google.com/maps/search/?api=1&query=Casa%20de%20Cultura%2C%20Pinal%20de%20Amoles%2C%20Quer%C3%A9taro",
+    "fotos_url": null,
+    "por_verificar": NumberInt(0),
+    "activo": NumberInt(1),
+    "fotos": []
+  },
+  {
+    "codigo": "PIN-020",
+    "municipio": "PIN",
+    "categoria": "Prestador de servicios",
+    "subcategoria": "Tour operadora",
+    "nombre": "Guías y tour operadoras acreditadas",
+    "localidad": "Pinal de Amoles",
+    "descripcion": "Turismo Municipal publica una lista de 14 tour operadoras y 15 guías acreditados bajo la norma NOM-09-TUR-2002. Se recomienda contratarlos para Puente de Dios, Cuatro Palos, Cueva de los Riscos y el Cañón del Infiernillo.",
+    "datos_utiles": "Lista completa con teléfonos: pinaldeamoles.travel/guias-certificados. Guías certificados (Secretaría de Turismo): 441 292 5230, carretera federal San Juan del Río–Xilitla km 139. Fuentes: Turismo Municipal de Pinal de Amoles (pinaldeamoles.travel), consultado en diciembre de 2026; Secretaría de Turismo de Querétaro (queretaro.travel).",
+    "direccion": null,
+    "telefono": null,
+    "horario": null,
+    "costo": null,
+    "entrada_gratuita": null,
+    "calificacion_google": null,
+    "num_resenas": null,
+    "latitud": null,
+    "longitud": null,
+    "precision_coord": "no_aplica",
+    "fuente_coord": null,
+    "mapa_url": "https://www.google.com/maps/search/?api=1&query=Gu%C3%ADas%20y%20tour%20operadoras%20acreditadas%2C%20Pinal%20de%20Amoles%2C%20Quer%C3%A9taro",
+    "fotos_url": null,
+    "por_verificar": NumberInt(0),
+    "activo": NumberInt(1),
+    "fotos": []
+  },
+  {
+    "codigo": "PIN-021",
+    "municipio": "PIN",
+    "categoria": "Hotelería",
+    "subcategoria": "Hotel",
+    "nombre": "Hotel San Judas Tadeo",
+    "localidad": "Pinal de Amoles (centro)",
+    "descripcion": "Hotel en el centro de la cabecera municipal.",
+    "datos_utiles": "Hospedaje certificado por Turismo Municipal de Pinal de Amoles (pinaldeamoles.travel/hospedajes-certificados). Tarifas por confirmar.",
+    "direccion": "Heroico Colegio Militar S/N, Centro, Pinal de Amoles",
+    "telefono": "441 109 8850",
+    "horario": null,
+    "costo": null,
+    "entrada_gratuita": null,
+    "calificacion_google": null,
+    "num_resenas": null,
+    "latitud": 21.13479,
+    "longitud": -99.62383,
+    "precision_coord": "exacta",
+    "fuente_coord": "San Judas Tadeo (OpenStreetMap)",
+    "mapa_url": "https://www.google.com/maps/search/?api=1&query=Hotel%20San%20Judas%20Tadeo%2C%20Pinal%20de%20Amoles%2C%20Quer%C3%A9taro",
+    "fotos_url": null,
+    "por_verificar": NumberInt(0),
+    "activo": NumberInt(1),
+    "fotos": []
+  },
+  {
+    "codigo": "PIN-022",
+    "municipio": "PIN",
+    "categoria": "Hotelería",
+    "subcategoria": "Hotel",
+    "nombre": "Hotel y cabañas Real de San José",
+    "localidad": "Pinal de Amoles (centro)",
+    "descripcion": "Hotel y cabañas con restaurante en el centro de la cabecera.",
+    "datos_utiles": "Hospedaje certificado por Turismo Municipal de Pinal de Amoles (pinaldeamoles.travel/hospedajes-certificados). Tarifas por confirmar.",
+    "direccion": "Cinco de Mayo No. 2, Centro, Pinal de Amoles",
+    "telefono": "442 773 9765",
+    "horario": null,
+    "costo": null,
+    "entrada_gratuita": null,
+    "calificacion_google": null,
+    "num_resenas": null,
+    "latitud": 21.13562,
+    "longitud": -99.6262,
+    "precision_coord": "localidad",
+    "fuente_coord": "Centro de la localidad Pinal de Amoles (OpenStreetMap)",
+    "mapa_url": "https://www.google.com/maps/search/?api=1&query=Hotel%20y%20caba%C3%B1as%20Real%20de%20San%20Jos%C3%A9%2C%20Pinal%20de%20Amoles%2C%20Quer%C3%A9taro",
+    "fotos_url": null,
+    "por_verificar": NumberInt(0),
+    "activo": NumberInt(1),
+    "fotos": []
+  },
+  {
+    "codigo": "PIN-023",
+    "municipio": "PIN",
+    "categoria": "Hotelería",
+    "subcategoria": "Hotel",
+    "nombre": "Hotel Cima Pinal",
+    "localidad": "Pinal de Amoles (centro)",
+    "descripcion": "Hotel (sin restaurante) en el centro de la cabecera.",
+    "datos_utiles": "Hospedaje certificado por Turismo Municipal de Pinal de Amoles (pinaldeamoles.travel/hospedajes-certificados). Tarifas por confirmar.",
+    "direccion": "Calle 20 de Noviembre, Centro, Pinal de Amoles",
+    "telefono": "441 203 0490",
+    "horario": null,
+    "costo": null,
+    "entrada_gratuita": null,
+    "calificacion_google": null,
+    "num_resenas": null,
+    "latitud": 21.13562,
+    "longitud": -99.6262,
+    "precision_coord": "localidad",
+    "fuente_coord": "Centro de la localidad Pinal de Amoles (OpenStreetMap)",
+    "mapa_url": "https://www.google.com/maps/search/?api=1&query=Hotel%20Cima%20Pinal%2C%20Pinal%20de%20Amoles%2C%20Quer%C3%A9taro",
+    "fotos_url": null,
+    "por_verificar": NumberInt(0),
+    "activo": NumberInt(1),
+    "fotos": []
+  },
+  {
+    "codigo": "PIN-024",
+    "municipio": "PIN",
+    "categoria": "Hotelería",
+    "subcategoria": "Hotel",
+    "nombre": "Hotel con restaurante El Molcajete",
+    "localidad": "Carretera federal San Juan del Río–Xilitla",
+    "descripcion": "Hotel con restaurante sobre la carretera federal 120.",
+    "datos_utiles": "Hospedaje certificado por Turismo Municipal de Pinal de Amoles (pinaldeamoles.travel/hospedajes-certificados). Tarifas por confirmar.",
+    "direccion": "Carretera federal San Juan del Río–Xilitla, Pinal de Amoles",
+    "telefono": "441 292 5343",
+    "horario": null,
+    "costo": null,
+    "entrada_gratuita": null,
+    "calificacion_google": null,
+    "num_resenas": null,
+    "latitud": null,
+    "longitud": null,
+    "precision_coord": "pendiente",
+    "fuente_coord": null,
+    "mapa_url": "https://www.google.com/maps/search/?api=1&query=Hotel%20con%20restaurante%20El%20Molcajete%2C%20Pinal%20de%20Amoles%2C%20Quer%C3%A9taro",
+    "fotos_url": null,
+    "por_verificar": NumberInt(1),
+    "activo": NumberInt(1),
+    "fotos": []
+  },
+  {
+    "codigo": "PIN-025",
+    "municipio": "PIN",
+    "categoria": "Hotelería",
+    "subcategoria": "Cabañas",
+    "nombre": "Cabañas Cardoso",
+    "localidad": "Curva Colorada",
+    "descripcion": "Renta de cabañas a la orilla de la cabecera, con vista a la sierra.",
+    "datos_utiles": "Hospedaje certificado por Turismo Municipal de Pinal de Amoles (pinaldeamoles.travel/hospedajes-certificados). Tarifas por confirmar.",
+    "direccion": "Curva Colorada S/N, Centro, Pinal de Amoles",
+    "telefono": "441 113 7770",
+    "horario": null,
+    "costo": null,
+    "entrada_gratuita": null,
+    "calificacion_google": null,
+    "num_resenas": null,
+    "latitud": 21.13602,
+    "longitud": -99.63126,
+    "precision_coord": "exacta",
+    "fuente_coord": "Cabañas Cardoso (OpenStreetMap)",
+    "mapa_url": "https://www.google.com/maps/search/?api=1&query=Caba%C3%B1as%20Cardoso%2C%20Pinal%20de%20Amoles%2C%20Quer%C3%A9taro",
+    "fotos_url": null,
+    "por_verificar": NumberInt(0),
+    "activo": NumberInt(1),
+    "fotos": []
+  },
+  {
+    "codigo": "PIN-026",
+    "municipio": "PIN",
+    "categoria": "Hotelería",
+    "subcategoria": "Cabañas",
+    "nombre": "Cabañas Cima Azul Cuatro Palos",
+    "localidad": "Cuatro Palos",
+    "descripcion": "Cabañas (sin comedor) en la comunidad de Cuatro Palos, cerca del mirador: buena opción para ver el amanecer sin madrugar tanto.",
+    "datos_utiles": "Hospedaje certificado por Turismo Municipal de Pinal de Amoles (pinaldeamoles.travel/hospedajes-certificados). Tarifas por confirmar.",
+    "direccion": "Cuatro Palos, Pinal de Amoles",
+    "telefono": "442 356 3678",
+    "horario": null,
+    "costo": null,
+    "entrada_gratuita": null,
+    "calificacion_google": null,
+    "num_resenas": null,
+    "latitud": 21.08315,
+    "longitud": -99.64929,
+    "precision_coord": "exacta",
+    "fuente_coord": "Cima Azul Cuatro Palos (OpenStreetMap)",
+    "mapa_url": "https://www.google.com/maps/search/?api=1&query=Caba%C3%B1as%20Cima%20Azul%20Cuatro%20Palos%2C%20Pinal%20de%20Amoles%2C%20Quer%C3%A9taro",
+    "fotos_url": null,
+    "por_verificar": NumberInt(0),
+    "activo": NumberInt(1),
+    "fotos": []
+  },
+  {
+    "codigo": "PIN-027",
+    "municipio": "PIN",
+    "categoria": "Hotelería",
+    "subcategoria": "Hotel",
+    "nombre": "Hotel Puente de Dios",
+    "localidad": "Río Escanela",
+    "descripcion": "Hotel en la comunidad de Río Escanela, a la entrada del recorrido al Puente de Dios.",
+    "datos_utiles": "Hospedaje certificado por Turismo Municipal de Pinal de Amoles (pinaldeamoles.travel/hospedajes-certificados). Tarifas por confirmar.",
+    "direccion": "Río Escanela, Pinal de Amoles",
+    "telefono": "441 107 4313",
+    "horario": null,
+    "costo": null,
+    "entrada_gratuita": null,
+    "calificacion_google": null,
+    "num_resenas": null,
+    "latitud": 21.19898,
+    "longitud": -99.60403,
+    "precision_coord": "localidad",
+    "fuente_coord": "Centro de la localidad Río Escanela (OpenStreetMap)",
+    "mapa_url": "https://www.google.com/maps/search/?api=1&query=Hotel%20Puente%20de%20Dios%2C%20Pinal%20de%20Amoles%2C%20Quer%C3%A9taro",
+    "fotos_url": null,
+    "por_verificar": NumberInt(0),
+    "activo": NumberInt(1),
+    "fotos": []
+  },
+  {
+    "codigo": "PIN-028",
+    "municipio": "PIN",
+    "categoria": "Hotelería",
+    "subcategoria": "Cabañas",
+    "nombre": "Cabañas con comedor Puerto del Pino",
+    "localidad": "Puerta del Cielo",
+    "descripcion": "Cabañas con comedor junto a la carretera federal, en la zona de Puerta del Cielo.",
+    "datos_utiles": "Hospedaje certificado por Turismo Municipal de Pinal de Amoles (pinaldeamoles.travel/hospedajes-certificados). Tarifas por confirmar.",
+    "direccion": "Carretera federal San Juan del Río–Xilitla, Puerta del Cielo",
+    "telefono": "442 237 1862",
+    "horario": null,
+    "costo": null,
+    "entrada_gratuita": null,
+    "calificacion_google": null,
+    "num_resenas": null,
+    "latitud": 21.12683,
+    "longitud": -99.63753,
+    "precision_coord": "aproximada",
+    "fuente_coord": "Puerta del Cielo (OpenStreetMap), referencia de la zona",
+    "mapa_url": "https://www.google.com/maps/search/?api=1&query=Caba%C3%B1as%20con%20comedor%20Puerto%20del%20Pino%2C%20Pinal%20de%20Amoles%2C%20Quer%C3%A9taro",
+    "fotos_url": null,
+    "por_verificar": NumberInt(0),
     "activo": NumberInt(1),
     "fotos": []
   }
@@ -20287,6 +21181,2710 @@ base.rutas.insertMany([
     ],
     "fuente_trazo": "OSRM / OpenStreetMap",
     "orden": NumberInt(4)
+  },
+  {
+    "id": "pinal-nubes-rios",
+    "nombre": "Pinal de Amoles: entre nubes, cascadas y ríos",
+    "resumen": "La entrada a la Sierra Gorda: el Mirador de Cristal, Puerta del Cielo, el centro de Pinal con su parroquia y museo del ajolote, el Puente de Dios sobre el río Escanela y la cascada El Chuveje.",
+    "modo": "auto",
+    "color": "#6c5b9e",
+    "icono": "☁️",
+    "paradas": [
+      {
+        "codigos": [
+          "PIN-008"
+        ]
+      },
+      {
+        "codigos": [
+          "PIN-009"
+        ]
+      },
+      {
+        "codigos": [
+          "PIN-014",
+          "PIN-013"
+        ]
+      },
+      {
+        "codigos": [
+          "PIN-003"
+        ]
+      },
+      {
+        "codigos": [
+          "PIN-001"
+        ]
+      }
+    ],
+    "distancia_km": 34,
+    "duracion_min": 50,
+    "tramos": [
+      {
+        "km": 2.5,
+        "min": 6
+      },
+      {
+        "km": 2.6,
+        "min": 5
+      },
+      {
+        "km": 20.4,
+        "min": 26
+      },
+      {
+        "km": 8.5,
+        "min": 14
+      }
+    ],
+    "linea": [
+      [
+        21.11341,
+        -99.62401
+      ],
+      [
+        21.11383,
+        -99.62439
+      ],
+      [
+        21.11413,
+        -99.62467
+      ],
+      [
+        21.11514,
+        -99.62534
+      ],
+      [
+        21.11576,
+        -99.62585
+      ],
+      [
+        21.11615,
+        -99.62613
+      ],
+      [
+        21.11675,
+        -99.62675
+      ],
+      [
+        21.11692,
+        -99.62714
+      ],
+      [
+        21.11706,
+        -99.62743
+      ],
+      [
+        21.11751,
+        -99.62784
+      ],
+      [
+        21.1178,
+        -99.62803
+      ],
+      [
+        21.11812,
+        -99.62812
+      ],
+      [
+        21.11851,
+        -99.62801
+      ],
+      [
+        21.11889,
+        -99.62805
+      ],
+      [
+        21.11946,
+        -99.62835
+      ],
+      [
+        21.11989,
+        -99.62858
+      ],
+      [
+        21.12019,
+        -99.62893
+      ],
+      [
+        21.12006,
+        -99.62992
+      ],
+      [
+        21.12007,
+        -99.63119
+      ],
+      [
+        21.1203,
+        -99.6316
+      ],
+      [
+        21.12073,
+        -99.63191
+      ],
+      [
+        21.12117,
+        -99.63193
+      ],
+      [
+        21.12185,
+        -99.63173
+      ],
+      [
+        21.12253,
+        -99.6315
+      ],
+      [
+        21.12295,
+        -99.63144
+      ],
+      [
+        21.12341,
+        -99.63174
+      ],
+      [
+        21.12406,
+        -99.63267
+      ],
+      [
+        21.12439,
+        -99.63341
+      ],
+      [
+        21.12422,
+        -99.63394
+      ],
+      [
+        21.12419,
+        -99.63467
+      ],
+      [
+        21.1242,
+        -99.63565
+      ],
+      [
+        21.12447,
+        -99.63613
+      ],
+      [
+        21.12517,
+        -99.63729
+      ],
+      [
+        21.12538,
+        -99.63785
+      ],
+      [
+        21.12577,
+        -99.63803
+      ],
+      [
+        21.1261,
+        -99.63821
+      ],
+      [
+        21.12655,
+        -99.63789
+      ],
+      [
+        21.12669,
+        -99.63762
+      ],
+      [
+        21.12703,
+        -99.63706
+      ],
+      [
+        21.12728,
+        -99.63674
+      ],
+      [
+        21.12761,
+        -99.63644
+      ],
+      [
+        21.12796,
+        -99.63634
+      ],
+      [
+        21.12866,
+        -99.63665
+      ],
+      [
+        21.12914,
+        -99.63677
+      ],
+      [
+        21.12949,
+        -99.63667
+      ],
+      [
+        21.12961,
+        -99.63628
+      ],
+      [
+        21.12969,
+        -99.63582
+      ],
+      [
+        21.12999,
+        -99.6357
+      ],
+      [
+        21.13066,
+        -99.63552
+      ],
+      [
+        21.13156,
+        -99.6354
+      ],
+      [
+        21.13214,
+        -99.63538
+      ],
+      [
+        21.13275,
+        -99.63541
+      ],
+      [
+        21.13314,
+        -99.63546
+      ],
+      [
+        21.1334,
+        -99.63523
+      ],
+      [
+        21.13322,
+        -99.63492
+      ],
+      [
+        21.13235,
+        -99.63495
+      ],
+      [
+        21.13168,
+        -99.63483
+      ],
+      [
+        21.13228,
+        -99.63478
+      ],
+      [
+        21.13273,
+        -99.63447
+      ],
+      [
+        21.13342,
+        -99.63421
+      ],
+      [
+        21.13381,
+        -99.63415
+      ],
+      [
+        21.1343,
+        -99.63392
+      ],
+      [
+        21.13466,
+        -99.63381
+      ],
+      [
+        21.13487,
+        -99.63337
+      ],
+      [
+        21.13502,
+        -99.63301
+      ],
+      [
+        21.13528,
+        -99.63259
+      ],
+      [
+        21.13557,
+        -99.63227
+      ],
+      [
+        21.13593,
+        -99.63183
+      ],
+      [
+        21.13615,
+        -99.63145
+      ],
+      [
+        21.13633,
+        -99.63083
+      ],
+      [
+        21.13627,
+        -99.63047
+      ],
+      [
+        21.13607,
+        -99.63005
+      ],
+      [
+        21.13586,
+        -99.62964
+      ],
+      [
+        21.13569,
+        -99.62938
+      ],
+      [
+        21.13548,
+        -99.62916
+      ],
+      [
+        21.13553,
+        -99.62855
+      ],
+      [
+        21.13568,
+        -99.62828
+      ],
+      [
+        21.13552,
+        -99.62782
+      ],
+      [
+        21.1354,
+        -99.62753
+      ],
+      [
+        21.1352,
+        -99.62727
+      ],
+      [
+        21.13491,
+        -99.62697
+      ],
+      [
+        21.13465,
+        -99.62671
+      ],
+      [
+        21.13435,
+        -99.62647
+      ],
+      [
+        21.13411,
+        -99.62614
+      ],
+      [
+        21.1344,
+        -99.6256
+      ],
+      [
+        21.13485,
+        -99.62556
+      ],
+      [
+        21.1344,
+        -99.6256
+      ],
+      [
+        21.13415,
+        -99.62515
+      ],
+      [
+        21.13375,
+        -99.62493
+      ],
+      [
+        21.13339,
+        -99.6248
+      ],
+      [
+        21.13321,
+        -99.62442
+      ],
+      [
+        21.13301,
+        -99.6242
+      ],
+      [
+        21.13275,
+        -99.62402
+      ],
+      [
+        21.13259,
+        -99.62376
+      ],
+      [
+        21.13275,
+        -99.6235
+      ],
+      [
+        21.13307,
+        -99.62329
+      ],
+      [
+        21.13356,
+        -99.62305
+      ],
+      [
+        21.13376,
+        -99.62262
+      ],
+      [
+        21.13405,
+        -99.6224
+      ],
+      [
+        21.13474,
+        -99.62195
+      ],
+      [
+        21.13504,
+        -99.62178
+      ],
+      [
+        21.13532,
+        -99.62159
+      ],
+      [
+        21.13595,
+        -99.62116
+      ],
+      [
+        21.1366,
+        -99.62087
+      ],
+      [
+        21.13713,
+        -99.62073
+      ],
+      [
+        21.13772,
+        -99.62061
+      ],
+      [
+        21.13798,
+        -99.62035
+      ],
+      [
+        21.13825,
+        -99.62019
+      ],
+      [
+        21.13878,
+        -99.62023
+      ],
+      [
+        21.13945,
+        -99.62018
+      ],
+      [
+        21.13991,
+        -99.62022
+      ],
+      [
+        21.14029,
+        -99.6201
+      ],
+      [
+        21.1407,
+        -99.62009
+      ],
+      [
+        21.14101,
+        -99.62046
+      ],
+      [
+        21.14133,
+        -99.62076
+      ],
+      [
+        21.14163,
+        -99.62094
+      ],
+      [
+        21.14213,
+        -99.62101
+      ],
+      [
+        21.14246,
+        -99.62113
+      ],
+      [
+        21.14271,
+        -99.62128
+      ],
+      [
+        21.14307,
+        -99.62138
+      ],
+      [
+        21.14345,
+        -99.62128
+      ],
+      [
+        21.14373,
+        -99.62113
+      ],
+      [
+        21.14435,
+        -99.62113
+      ],
+      [
+        21.14478,
+        -99.62112
+      ],
+      [
+        21.14512,
+        -99.62091
+      ],
+      [
+        21.14522,
+        -99.62038
+      ],
+      [
+        21.14529,
+        -99.62001
+      ],
+      [
+        21.14556,
+        -99.61971
+      ],
+      [
+        21.14564,
+        -99.61938
+      ],
+      [
+        21.1454,
+        -99.61901
+      ],
+      [
+        21.14524,
+        -99.61875
+      ],
+      [
+        21.14532,
+        -99.61842
+      ],
+      [
+        21.14569,
+        -99.61837
+      ],
+      [
+        21.14612,
+        -99.61843
+      ],
+      [
+        21.14643,
+        -99.61856
+      ],
+      [
+        21.1468,
+        -99.61868
+      ],
+      [
+        21.14725,
+        -99.61863
+      ],
+      [
+        21.14758,
+        -99.61845
+      ],
+      [
+        21.14785,
+        -99.61819
+      ],
+      [
+        21.14797,
+        -99.61788
+      ],
+      [
+        21.1482,
+        -99.61765
+      ],
+      [
+        21.14859,
+        -99.61756
+      ],
+      [
+        21.14912,
+        -99.61749
+      ],
+      [
+        21.14955,
+        -99.61731
+      ],
+      [
+        21.14971,
+        -99.61696
+      ],
+      [
+        21.14993,
+        -99.61673
+      ],
+      [
+        21.15039,
+        -99.61653
+      ],
+      [
+        21.15061,
+        -99.61629
+      ],
+      [
+        21.15048,
+        -99.61591
+      ],
+      [
+        21.15021,
+        -99.61574
+      ],
+      [
+        21.14989,
+        -99.61554
+      ],
+      [
+        21.14977,
+        -99.61524
+      ],
+      [
+        21.14992,
+        -99.61498
+      ],
+      [
+        21.15103,
+        -99.61443
+      ],
+      [
+        21.15152,
+        -99.61408
+      ],
+      [
+        21.15184,
+        -99.61384
+      ],
+      [
+        21.15208,
+        -99.61358
+      ],
+      [
+        21.15233,
+        -99.61334
+      ],
+      [
+        21.1525,
+        -99.61306
+      ],
+      [
+        21.15235,
+        -99.61265
+      ],
+      [
+        21.15212,
+        -99.61235
+      ],
+      [
+        21.15226,
+        -99.61177
+      ],
+      [
+        21.15249,
+        -99.61135
+      ],
+      [
+        21.15288,
+        -99.61101
+      ],
+      [
+        21.15312,
+        -99.61071
+      ],
+      [
+        21.15294,
+        -99.61042
+      ],
+      [
+        21.1525,
+        -99.61041
+      ],
+      [
+        21.15226,
+        -99.61058
+      ],
+      [
+        21.15188,
+        -99.61093
+      ],
+      [
+        21.15155,
+        -99.61123
+      ],
+      [
+        21.15114,
+        -99.61156
+      ],
+      [
+        21.15061,
+        -99.61171
+      ],
+      [
+        21.15015,
+        -99.61167
+      ],
+      [
+        21.14995,
+        -99.61131
+      ],
+      [
+        21.15009,
+        -99.61019
+      ],
+      [
+        21.15012,
+        -99.60982
+      ],
+      [
+        21.14986,
+        -99.60932
+      ],
+      [
+        21.14978,
+        -99.60899
+      ],
+      [
+        21.15022,
+        -99.60828
+      ],
+      [
+        21.1505,
+        -99.60796
+      ],
+      [
+        21.15077,
+        -99.60761
+      ],
+      [
+        21.15096,
+        -99.60721
+      ],
+      [
+        21.15112,
+        -99.60682
+      ],
+      [
+        21.15138,
+        -99.60653
+      ],
+      [
+        21.15171,
+        -99.606
+      ],
+      [
+        21.15191,
+        -99.60577
+      ],
+      [
+        21.15233,
+        -99.60575
+      ],
+      [
+        21.15269,
+        -99.60609
+      ],
+      [
+        21.15298,
+        -99.6064
+      ],
+      [
+        21.15324,
+        -99.60658
+      ],
+      [
+        21.15361,
+        -99.60666
+      ],
+      [
+        21.15396,
+        -99.6066
+      ],
+      [
+        21.15437,
+        -99.60651
+      ],
+      [
+        21.15466,
+        -99.60632
+      ],
+      [
+        21.15511,
+        -99.60548
+      ],
+      [
+        21.15527,
+        -99.60519
+      ],
+      [
+        21.15552,
+        -99.60491
+      ],
+      [
+        21.15572,
+        -99.6047
+      ],
+      [
+        21.15582,
+        -99.60435
+      ],
+      [
+        21.15607,
+        -99.60411
+      ],
+      [
+        21.15665,
+        -99.60405
+      ],
+      [
+        21.15719,
+        -99.60394
+      ],
+      [
+        21.15745,
+        -99.60374
+      ],
+      [
+        21.15765,
+        -99.60352
+      ],
+      [
+        21.15811,
+        -99.60342
+      ],
+      [
+        21.1585,
+        -99.60332
+      ],
+      [
+        21.15874,
+        -99.60364
+      ],
+      [
+        21.15879,
+        -99.604
+      ],
+      [
+        21.15901,
+        -99.60423
+      ],
+      [
+        21.15943,
+        -99.60428
+      ],
+      [
+        21.1598,
+        -99.60465
+      ],
+      [
+        21.16017,
+        -99.60475
+      ],
+      [
+        21.16059,
+        -99.60469
+      ],
+      [
+        21.16095,
+        -99.60479
+      ],
+      [
+        21.1612,
+        -99.60494
+      ],
+      [
+        21.16154,
+        -99.60501
+      ],
+      [
+        21.16175,
+        -99.60477
+      ],
+      [
+        21.16169,
+        -99.60424
+      ],
+      [
+        21.16167,
+        -99.60383
+      ],
+      [
+        21.1615,
+        -99.60355
+      ],
+      [
+        21.16119,
+        -99.60345
+      ],
+      [
+        21.16099,
+        -99.60317
+      ],
+      [
+        21.1611,
+        -99.60282
+      ],
+      [
+        21.16147,
+        -99.60265
+      ],
+      [
+        21.16188,
+        -99.6025
+      ],
+      [
+        21.16234,
+        -99.60253
+      ],
+      [
+        21.16274,
+        -99.60248
+      ],
+      [
+        21.16329,
+        -99.60223
+      ],
+      [
+        21.16363,
+        -99.60207
+      ],
+      [
+        21.16404,
+        -99.60204
+      ],
+      [
+        21.16443,
+        -99.60231
+      ],
+      [
+        21.16489,
+        -99.60228
+      ],
+      [
+        21.16509,
+        -99.60204
+      ],
+      [
+        21.16529,
+        -99.6017
+      ],
+      [
+        21.16546,
+        -99.6014
+      ],
+      [
+        21.16564,
+        -99.60105
+      ],
+      [
+        21.16586,
+        -99.60074
+      ],
+      [
+        21.16624,
+        -99.60063
+      ],
+      [
+        21.16668,
+        -99.60058
+      ],
+      [
+        21.167,
+        -99.60041
+      ],
+      [
+        21.16708,
+        -99.60002
+      ],
+      [
+        21.16692,
+        -99.5997
+      ],
+      [
+        21.16677,
+        -99.59934
+      ],
+      [
+        21.16673,
+        -99.59879
+      ],
+      [
+        21.16672,
+        -99.59817
+      ],
+      [
+        21.16677,
+        -99.59771
+      ],
+      [
+        21.16684,
+        -99.5973
+      ],
+      [
+        21.16675,
+        -99.5969
+      ],
+      [
+        21.1666,
+        -99.59656
+      ],
+      [
+        21.16641,
+        -99.59631
+      ],
+      [
+        21.16615,
+        -99.59609
+      ],
+      [
+        21.16571,
+        -99.59608
+      ],
+      [
+        21.16536,
+        -99.596
+      ],
+      [
+        21.16517,
+        -99.59579
+      ],
+      [
+        21.16497,
+        -99.59537
+      ],
+      [
+        21.16495,
+        -99.5948
+      ],
+      [
+        21.16491,
+        -99.59443
+      ],
+      [
+        21.16467,
+        -99.59383
+      ],
+      [
+        21.16465,
+        -99.59343
+      ],
+      [
+        21.16487,
+        -99.59316
+      ],
+      [
+        21.16504,
+        -99.59285
+      ],
+      [
+        21.16528,
+        -99.59254
+      ],
+      [
+        21.16581,
+        -99.59254
+      ],
+      [
+        21.16618,
+        -99.59245
+      ],
+      [
+        21.1664,
+        -99.59221
+      ],
+      [
+        21.1668,
+        -99.59173
+      ],
+      [
+        21.16695,
+        -99.59146
+      ],
+      [
+        21.16672,
+        -99.59085
+      ],
+      [
+        21.16646,
+        -99.59041
+      ],
+      [
+        21.16623,
+        -99.58995
+      ],
+      [
+        21.16603,
+        -99.58958
+      ],
+      [
+        21.16594,
+        -99.58915
+      ],
+      [
+        21.1659,
+        -99.58865
+      ],
+      [
+        21.16585,
+        -99.58829
+      ],
+      [
+        21.16577,
+        -99.58781
+      ],
+      [
+        21.16573,
+        -99.58735
+      ],
+      [
+        21.16588,
+        -99.58686
+      ],
+      [
+        21.16606,
+        -99.58662
+      ],
+      [
+        21.16625,
+        -99.5864
+      ],
+      [
+        21.16625,
+        -99.58598
+      ],
+      [
+        21.16601,
+        -99.58579
+      ],
+      [
+        21.16554,
+        -99.58561
+      ],
+      [
+        21.16531,
+        -99.58536
+      ],
+      [
+        21.16541,
+        -99.58484
+      ],
+      [
+        21.16549,
+        -99.58447
+      ],
+      [
+        21.16531,
+        -99.58416
+      ],
+      [
+        21.165,
+        -99.58401
+      ],
+      [
+        21.1647,
+        -99.58379
+      ],
+      [
+        21.16446,
+        -99.5835
+      ],
+      [
+        21.16414,
+        -99.5833
+      ],
+      [
+        21.16379,
+        -99.5832
+      ],
+      [
+        21.16346,
+        -99.58285
+      ],
+      [
+        21.16296,
+        -99.58249
+      ],
+      [
+        21.16254,
+        -99.58218
+      ],
+      [
+        21.16228,
+        -99.58197
+      ],
+      [
+        21.16207,
+        -99.58163
+      ],
+      [
+        21.16194,
+        -99.58109
+      ],
+      [
+        21.16194,
+        -99.5806
+      ],
+      [
+        21.16214,
+        -99.57993
+      ],
+      [
+        21.16222,
+        -99.57958
+      ],
+      [
+        21.16207,
+        -99.57908
+      ],
+      [
+        21.16156,
+        -99.57845
+      ],
+      [
+        21.16147,
+        -99.57808
+      ],
+      [
+        21.16192,
+        -99.57767
+      ],
+      [
+        21.16203,
+        -99.57689
+      ],
+      [
+        21.16228,
+        -99.57657
+      ],
+      [
+        21.16291,
+        -99.57652
+      ],
+      [
+        21.16351,
+        -99.57649
+      ],
+      [
+        21.16381,
+        -99.57637
+      ],
+      [
+        21.16393,
+        -99.57604
+      ],
+      [
+        21.16381,
+        -99.57575
+      ],
+      [
+        21.16308,
+        -99.57531
+      ],
+      [
+        21.16278,
+        -99.57514
+      ],
+      [
+        21.16246,
+        -99.57474
+      ],
+      [
+        21.16236,
+        -99.5743
+      ],
+      [
+        21.16242,
+        -99.57343
+      ],
+      [
+        21.16244,
+        -99.57303
+      ],
+      [
+        21.16232,
+        -99.57226
+      ],
+      [
+        21.16229,
+        -99.57184
+      ],
+      [
+        21.16281,
+        -99.57091
+      ],
+      [
+        21.16294,
+        -99.57057
+      ],
+      [
+        21.16305,
+        -99.57011
+      ],
+      [
+        21.16323,
+        -99.56983
+      ],
+      [
+        21.16367,
+        -99.56946
+      ],
+      [
+        21.16397,
+        -99.56923
+      ],
+      [
+        21.16439,
+        -99.56904
+      ],
+      [
+        21.16474,
+        -99.56887
+      ],
+      [
+        21.1654,
+        -99.56885
+      ],
+      [
+        21.16572,
+        -99.56863
+      ],
+      [
+        21.16598,
+        -99.56812
+      ],
+      [
+        21.16623,
+        -99.56779
+      ],
+      [
+        21.16656,
+        -99.56758
+      ],
+      [
+        21.16713,
+        -99.5674
+      ],
+      [
+        21.16758,
+        -99.56741
+      ],
+      [
+        21.16794,
+        -99.56764
+      ],
+      [
+        21.16843,
+        -99.5682
+      ],
+      [
+        21.16866,
+        -99.5684
+      ],
+      [
+        21.16891,
+        -99.56858
+      ],
+      [
+        21.16913,
+        -99.56834
+      ],
+      [
+        21.16904,
+        -99.56791
+      ],
+      [
+        21.16907,
+        -99.56741
+      ],
+      [
+        21.16925,
+        -99.56713
+      ],
+      [
+        21.16966,
+        -99.56729
+      ],
+      [
+        21.16996,
+        -99.56743
+      ],
+      [
+        21.17039,
+        -99.5675
+      ],
+      [
+        21.17079,
+        -99.56736
+      ],
+      [
+        21.17106,
+        -99.56711
+      ],
+      [
+        21.17129,
+        -99.56693
+      ],
+      [
+        21.17165,
+        -99.56681
+      ],
+      [
+        21.17238,
+        -99.56702
+      ],
+      [
+        21.17269,
+        -99.56732
+      ],
+      [
+        21.1728,
+        -99.56761
+      ],
+      [
+        21.17286,
+        -99.56803
+      ],
+      [
+        21.17289,
+        -99.56847
+      ],
+      [
+        21.17317,
+        -99.56872
+      ],
+      [
+        21.17368,
+        -99.56883
+      ],
+      [
+        21.17398,
+        -99.56906
+      ],
+      [
+        21.17419,
+        -99.56957
+      ],
+      [
+        21.17447,
+        -99.56987
+      ],
+      [
+        21.17475,
+        -99.57006
+      ],
+      [
+        21.17507,
+        -99.57026
+      ],
+      [
+        21.17508,
+        -99.57085
+      ],
+      [
+        21.17512,
+        -99.57123
+      ],
+      [
+        21.17537,
+        -99.57139
+      ],
+      [
+        21.17573,
+        -99.57149
+      ],
+      [
+        21.17608,
+        -99.57185
+      ],
+      [
+        21.1762,
+        -99.57224
+      ],
+      [
+        21.17605,
+        -99.57259
+      ],
+      [
+        21.1756,
+        -99.57317
+      ],
+      [
+        21.17534,
+        -99.57346
+      ],
+      [
+        21.17571,
+        -99.57369
+      ],
+      [
+        21.17637,
+        -99.57366
+      ],
+      [
+        21.17683,
+        -99.57363
+      ],
+      [
+        21.17731,
+        -99.57404
+      ],
+      [
+        21.17775,
+        -99.57418
+      ],
+      [
+        21.17804,
+        -99.57458
+      ],
+      [
+        21.17825,
+        -99.57491
+      ],
+      [
+        21.17891,
+        -99.5755
+      ],
+      [
+        21.17908,
+        -99.5758
+      ],
+      [
+        21.17911,
+        -99.57623
+      ],
+      [
+        21.17938,
+        -99.57648
+      ],
+      [
+        21.17982,
+        -99.57665
+      ],
+      [
+        21.18012,
+        -99.57702
+      ],
+      [
+        21.18038,
+        -99.57745
+      ],
+      [
+        21.1807,
+        -99.57771
+      ],
+      [
+        21.18114,
+        -99.57779
+      ],
+      [
+        21.182,
+        -99.57808
+      ],
+      [
+        21.18319,
+        -99.57824
+      ],
+      [
+        21.18417,
+        -99.57839
+      ],
+      [
+        21.18465,
+        -99.57845
+      ],
+      [
+        21.18482,
+        -99.57869
+      ],
+      [
+        21.18467,
+        -99.57928
+      ],
+      [
+        21.18455,
+        -99.57979
+      ],
+      [
+        21.18463,
+        -99.58022
+      ],
+      [
+        21.18485,
+        -99.58047
+      ],
+      [
+        21.18521,
+        -99.58062
+      ],
+      [
+        21.18542,
+        -99.58093
+      ],
+      [
+        21.18562,
+        -99.58122
+      ],
+      [
+        21.18585,
+        -99.58145
+      ],
+      [
+        21.1861,
+        -99.58167
+      ],
+      [
+        21.18639,
+        -99.58154
+      ],
+      [
+        21.18665,
+        -99.58168
+      ],
+      [
+        21.18694,
+        -99.58207
+      ],
+      [
+        21.18699,
+        -99.5817
+      ],
+      [
+        21.18686,
+        -99.58129
+      ],
+      [
+        21.18708,
+        -99.5811
+      ],
+      [
+        21.1873,
+        -99.5813
+      ],
+      [
+        21.18757,
+        -99.58171
+      ],
+      [
+        21.18778,
+        -99.58212
+      ],
+      [
+        21.1882,
+        -99.58247
+      ],
+      [
+        21.18845,
+        -99.58279
+      ],
+      [
+        21.18925,
+        -99.58268
+      ],
+      [
+        21.18953,
+        -99.58247
+      ],
+      [
+        21.18987,
+        -99.58233
+      ],
+      [
+        21.19019,
+        -99.58259
+      ],
+      [
+        21.19039,
+        -99.58292
+      ],
+      [
+        21.19078,
+        -99.58302
+      ],
+      [
+        21.1906,
+        -99.58339
+      ],
+      [
+        21.19054,
+        -99.58432
+      ],
+      [
+        21.19053,
+        -99.58492
+      ],
+      [
+        21.19081,
+        -99.58542
+      ],
+      [
+        21.19095,
+        -99.58575
+      ],
+      [
+        21.19115,
+        -99.58627
+      ],
+      [
+        21.19128,
+        -99.58665
+      ],
+      [
+        21.19253,
+        -99.58678
+      ],
+      [
+        21.19256,
+        -99.58757
+      ],
+      [
+        21.19293,
+        -99.58803
+      ],
+      [
+        21.1933,
+        -99.58817
+      ],
+      [
+        21.19329,
+        -99.58858
+      ],
+      [
+        21.19335,
+        -99.58894
+      ],
+      [
+        21.19383,
+        -99.58923
+      ],
+      [
+        21.19371,
+        -99.58968
+      ],
+      [
+        21.19356,
+        -99.58998
+      ],
+      [
+        21.19361,
+        -99.59036
+      ],
+      [
+        21.1939,
+        -99.59086
+      ],
+      [
+        21.19404,
+        -99.59116
+      ],
+      [
+        21.19396,
+        -99.59151
+      ],
+      [
+        21.19419,
+        -99.59215
+      ],
+      [
+        21.19407,
+        -99.59263
+      ],
+      [
+        21.19372,
+        -99.59272
+      ],
+      [
+        21.19334,
+        -99.5923
+      ],
+      [
+        21.1928,
+        -99.5924
+      ],
+      [
+        21.19254,
+        -99.59278
+      ],
+      [
+        21.19204,
+        -99.59325
+      ],
+      [
+        21.19174,
+        -99.59344
+      ],
+      [
+        21.19144,
+        -99.59361
+      ],
+      [
+        21.19202,
+        -99.59358
+      ],
+      [
+        21.19255,
+        -99.59339
+      ],
+      [
+        21.19304,
+        -99.59329
+      ],
+      [
+        21.19334,
+        -99.59356
+      ],
+      [
+        21.19281,
+        -99.59396
+      ],
+      [
+        21.19227,
+        -99.59415
+      ],
+      [
+        21.19251,
+        -99.59445
+      ],
+      [
+        21.19293,
+        -99.59474
+      ],
+      [
+        21.19323,
+        -99.59509
+      ],
+      [
+        21.19345,
+        -99.59532
+      ],
+      [
+        21.19396,
+        -99.59568
+      ],
+      [
+        21.19444,
+        -99.59611
+      ],
+      [
+        21.19473,
+        -99.59628
+      ],
+      [
+        21.19483,
+        -99.59667
+      ],
+      [
+        21.19494,
+        -99.59697
+      ],
+      [
+        21.19511,
+        -99.59767
+      ],
+      [
+        21.19519,
+        -99.59812
+      ],
+      [
+        21.19523,
+        -99.59863
+      ],
+      [
+        21.19517,
+        -99.59903
+      ],
+      [
+        21.19499,
+        -99.59938
+      ],
+      [
+        21.19503,
+        -99.59979
+      ],
+      [
+        21.19487,
+        -99.60005
+      ],
+      [
+        21.19507,
+        -99.60028
+      ],
+      [
+        21.19541,
+        -99.60081
+      ],
+      [
+        21.19515,
+        -99.60124
+      ],
+      [
+        21.19527,
+        -99.60154
+      ],
+      [
+        21.19535,
+        -99.60186
+      ],
+      [
+        21.1955,
+        -99.60232
+      ],
+      [
+        21.19574,
+        -99.6027
+      ],
+      [
+        21.19605,
+        -99.60313
+      ],
+      [
+        21.19631,
+        -99.6034
+      ],
+      [
+        21.19602,
+        -99.60328
+      ],
+      [
+        21.19575,
+        -99.60306
+      ],
+      [
+        21.19552,
+        -99.60332
+      ],
+      [
+        21.1954,
+        -99.60365
+      ],
+      [
+        21.1953,
+        -99.60396
+      ],
+      [
+        21.19496,
+        -99.60455
+      ],
+      [
+        21.19477,
+        -99.60486
+      ],
+      [
+        21.19438,
+        -99.60501
+      ],
+      [
+        21.19423,
+        -99.60535
+      ],
+      [
+        21.19407,
+        -99.60562
+      ],
+      [
+        21.19355,
+        -99.6058
+      ],
+      [
+        21.19323,
+        -99.60593
+      ],
+      [
+        21.1929,
+        -99.60617
+      ],
+      [
+        21.19267,
+        -99.60638
+      ],
+      [
+        21.19235,
+        -99.6066
+      ],
+      [
+        21.19219,
+        -99.60685
+      ],
+      [
+        21.19184,
+        -99.60717
+      ],
+      [
+        21.19161,
+        -99.60737
+      ],
+      [
+        21.19184,
+        -99.60717
+      ],
+      [
+        21.19213,
+        -99.60694
+      ],
+      [
+        21.1923,
+        -99.60665
+      ],
+      [
+        21.19258,
+        -99.60649
+      ],
+      [
+        21.19284,
+        -99.6062
+      ],
+      [
+        21.1931,
+        -99.60601
+      ],
+      [
+        21.19355,
+        -99.6058
+      ],
+      [
+        21.19392,
+        -99.6057
+      ],
+      [
+        21.19416,
+        -99.60551
+      ],
+      [
+        21.19433,
+        -99.6051
+      ],
+      [
+        21.19473,
+        -99.60489
+      ],
+      [
+        21.19496,
+        -99.60455
+      ],
+      [
+        21.19523,
+        -99.60412
+      ],
+      [
+        21.19536,
+        -99.60383
+      ],
+      [
+        21.19543,
+        -99.60348
+      ],
+      [
+        21.19564,
+        -99.60324
+      ],
+      [
+        21.19602,
+        -99.60328
+      ],
+      [
+        21.19631,
+        -99.6034
+      ],
+      [
+        21.19605,
+        -99.60313
+      ],
+      [
+        21.19574,
+        -99.6027
+      ],
+      [
+        21.19557,
+        -99.60243
+      ],
+      [
+        21.19535,
+        -99.60186
+      ],
+      [
+        21.19527,
+        -99.60154
+      ],
+      [
+        21.19515,
+        -99.60124
+      ],
+      [
+        21.1954,
+        -99.60103
+      ],
+      [
+        21.19511,
+        -99.60032
+      ],
+      [
+        21.19487,
+        -99.60014
+      ],
+      [
+        21.19502,
+        -99.59985
+      ],
+      [
+        21.19497,
+        -99.59946
+      ],
+      [
+        21.19517,
+        -99.59903
+      ],
+      [
+        21.19523,
+        -99.59863
+      ],
+      [
+        21.19519,
+        -99.59821
+      ],
+      [
+        21.19515,
+        -99.59783
+      ],
+      [
+        21.19495,
+        -99.59732
+      ],
+      [
+        21.19484,
+        -99.59676
+      ],
+      [
+        21.19481,
+        -99.59639
+      ],
+      [
+        21.19444,
+        -99.59611
+      ],
+      [
+        21.19402,
+        -99.59574
+      ],
+      [
+        21.19352,
+        -99.59538
+      ],
+      [
+        21.19323,
+        -99.59509
+      ],
+      [
+        21.193,
+        -99.59481
+      ],
+      [
+        21.19258,
+        -99.59449
+      ],
+      [
+        21.1923,
+        -99.59434
+      ],
+      [
+        21.19269,
+        -99.59403
+      ],
+      [
+        21.19304,
+        -99.59365
+      ],
+      [
+        21.1934,
+        -99.59378
+      ],
+      [
+        21.19317,
+        -99.59333
+      ],
+      [
+        21.19267,
+        -99.59336
+      ],
+      [
+        21.19211,
+        -99.59356
+      ],
+      [
+        21.19175,
+        -99.59363
+      ],
+      [
+        21.19143,
+        -99.59376
+      ],
+      [
+        21.19174,
+        -99.59344
+      ],
+      [
+        21.19204,
+        -99.59325
+      ],
+      [
+        21.19247,
+        -99.59286
+      ],
+      [
+        21.19275,
+        -99.59245
+      ],
+      [
+        21.19311,
+        -99.59222
+      ],
+      [
+        21.19364,
+        -99.5927
+      ],
+      [
+        21.19407,
+        -99.59263
+      ],
+      [
+        21.1942,
+        -99.59229
+      ],
+      [
+        21.19398,
+        -99.59165
+      ],
+      [
+        21.19404,
+        -99.59116
+      ],
+      [
+        21.1939,
+        -99.59086
+      ],
+      [
+        21.19367,
+        -99.59067
+      ],
+      [
+        21.1936,
+        -99.59031
+      ],
+      [
+        21.19371,
+        -99.58968
+      ],
+      [
+        21.19388,
+        -99.5894
+      ],
+      [
+        21.19345,
+        -99.58902
+      ],
+      [
+        21.1933,
+        -99.58865
+      ],
+      [
+        21.19335,
+        -99.58828
+      ],
+      [
+        21.19297,
+        -99.58805
+      ],
+      [
+        21.1926,
+        -99.58776
+      ],
+      [
+        21.19258,
+        -99.58687
+      ],
+      [
+        21.19137,
+        -99.58669
+      ],
+      [
+        21.19118,
+        -99.58635
+      ],
+      [
+        21.19098,
+        -99.58584
+      ],
+      [
+        21.19088,
+        -99.58551
+      ],
+      [
+        21.19058,
+        -99.5851
+      ],
+      [
+        21.19054,
+        -99.58432
+      ],
+      [
+        21.19055,
+        -99.58356
+      ],
+      [
+        21.19082,
+        -99.58315
+      ],
+      [
+        21.19051,
+        -99.583
+      ],
+      [
+        21.19019,
+        -99.58259
+      ],
+      [
+        21.19002,
+        -99.58236
+      ],
+      [
+        21.18958,
+        -99.58242
+      ],
+      [
+        21.18934,
+        -99.58265
+      ],
+      [
+        21.18856,
+        -99.58281
+      ],
+      [
+        21.1883,
+        -99.58257
+      ],
+      [
+        21.18788,
+        -99.58222
+      ],
+      [
+        21.1877,
+        -99.58197
+      ],
+      [
+        21.1873,
+        -99.5813
+      ],
+      [
+        21.18708,
+        -99.5811
+      ],
+      [
+        21.18686,
+        -99.58129
+      ],
+      [
+        21.18699,
+        -99.5817
+      ],
+      [
+        21.18702,
+        -99.58208
+      ],
+      [
+        21.18677,
+        -99.58183
+      ],
+      [
+        21.18654,
+        -99.58157
+      ],
+      [
+        21.18624,
+        -99.5817
+      ],
+      [
+        21.18585,
+        -99.58145
+      ],
+      [
+        21.18562,
+        -99.58122
+      ],
+      [
+        21.18542,
+        -99.58093
+      ],
+      [
+        21.18521,
+        -99.58062
+      ],
+      [
+        21.18485,
+        -99.58047
+      ],
+      [
+        21.18463,
+        -99.58022
+      ],
+      [
+        21.18455,
+        -99.57979
+      ],
+      [
+        21.18462,
+        -99.57941
+      ],
+      [
+        21.1848,
+        -99.57898
+      ],
+      [
+        21.18474,
+        -99.57851
+      ],
+      [
+        21.18417,
+        -99.57839
+      ],
+      [
+        21.18319,
+        -99.57824
+      ],
+      [
+        21.18213,
+        -99.57811
+      ],
+      [
+        21.18127,
+        -99.57781
+      ],
+      [
+        21.18088,
+        -99.57775
+      ],
+      [
+        21.18059,
+        -99.57762
+      ],
+      [
+        21.18012,
+        -99.57702
+      ],
+      [
+        21.17982,
+        -99.57665
+      ],
+      [
+        21.17938,
+        -99.57648
+      ],
+      [
+        21.17911,
+        -99.57623
+      ],
+      [
+        21.17908,
+        -99.5758
+      ],
+      [
+        21.17891,
+        -99.5755
+      ],
+      [
+        21.17825,
+        -99.57491
+      ],
+      [
+        21.17804,
+        -99.57458
+      ],
+      [
+        21.17784,
+        -99.57423
+      ],
+      [
+        21.17752,
+        -99.5741
+      ],
+      [
+        21.17705,
+        -99.57377
+      ],
+      [
+        21.17671,
+        -99.57364
+      ],
+      [
+        21.17589,
+        -99.57368
+      ],
+      [
+        21.17541,
+        -99.57365
+      ],
+      [
+        21.1756,
+        -99.57317
+      ],
+      [
+        21.17605,
+        -99.57259
+      ],
+      [
+        21.1762,
+        -99.57224
+      ],
+      [
+        21.17608,
+        -99.57185
+      ],
+      [
+        21.17591,
+        -99.5716
+      ],
+      [
+        21.17537,
+        -99.57139
+      ],
+      [
+        21.17512,
+        -99.57123
+      ],
+      [
+        21.17508,
+        -99.57085
+      ],
+      [
+        21.17515,
+        -99.57042
+      ],
+      [
+        21.17489,
+        -99.57013
+      ],
+      [
+        21.17455,
+        -99.56993
+      ],
+      [
+        21.17419,
+        -99.56957
+      ],
+      [
+        21.17398,
+        -99.56906
+      ],
+      [
+        21.17368,
+        -99.56883
+      ],
+      [
+        21.17317,
+        -99.56872
+      ],
+      [
+        21.1729,
+        -99.56858
+      ],
+      [
+        21.17286,
+        -99.56803
+      ],
+      [
+        21.1728,
+        -99.56761
+      ],
+      [
+        21.17269,
+        -99.56732
+      ],
+      [
+        21.17238,
+        -99.56702
+      ],
+      [
+        21.17198,
+        -99.56687
+      ],
+      [
+        21.1715,
+        -99.56682
+      ],
+      [
+        21.17119,
+        -99.56699
+      ],
+      [
+        21.17079,
+        -99.56736
+      ],
+      [
+        21.17039,
+        -99.5675
+      ],
+      [
+        21.16996,
+        -99.56743
+      ],
+      [
+        21.16966,
+        -99.56729
+      ],
+      [
+        21.16937,
+        -99.56714
+      ],
+      [
+        21.16907,
+        -99.56741
+      ],
+      [
+        21.16904,
+        -99.56791
+      ],
+      [
+        21.16913,
+        -99.56826
+      ],
+      [
+        21.16897,
+        -99.56858
+      ],
+      [
+        21.16866,
+        -99.5684
+      ],
+      [
+        21.16843,
+        -99.5682
+      ],
+      [
+        21.1681,
+        -99.56782
+      ],
+      [
+        21.16773,
+        -99.56747
+      ],
+      [
+        21.16739,
+        -99.5674
+      ],
+      [
+        21.16674,
+        -99.56751
+      ],
+      [
+        21.16636,
+        -99.56768
+      ]
+    ],
+    "fuente_trazo": "OSRM / OpenStreetMap",
+    "orden": NumberInt(5)
   }
 ]);
 

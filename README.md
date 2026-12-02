@@ -8,17 +8,20 @@ Plataforma web escolar que reúne en un solo lugar el inventario turístico de l
 atractivos naturales, misiones franciscanas, hotelería, restaurantes, prestadores de servicios, rutas turísticas
 y otros sitios de interés.
 
-Incluye los municipios de **Jalpan de Serra**, **Arroyo Seco**, **Landa de Matamoros** y **San Joaquín**
-(**Pinal de Amoles** aparece como "Próximamente").
+Incluye los cinco municipios de la Sierra Gorda: **Jalpan de Serra**, **Arroyo Seco**, **Landa de Matamoros**,
+**San Joaquín** y **Pinal de Amoles**.
 
 ## Lo que contiene
 
-- **111 lugares** registrados en **4 municipios**, cada uno con un código único (por ejemplo `JAL-010`).
+- **139 lugares** registrados en **5 municipios**, cada uno con un código único (por ejemplo `JAL-010`).
 - Cada registro indica si la información **ya fue verificada** y qué tan precisa es su **ubicación**
   (exacta, aproximada o de la localidad).
+- Los 28 lugares de **Pinal de Amoles** vienen de fuentes oficiales: el sitio de Turismo Municipal
+  ([pinaldeamoles.travel](https://pinaldeamoles.travel), con su lista de hospedajes certificados) y la Secretaría de
+  Turismo de Querétaro ([queretaro.travel](https://queretaro.travel)). Las coordenadas son de OpenStreetMap.
 - Los datos pendientes de confirmar se muestran con el aviso **"Por verificar"**. No se inventan horarios,
   costos ni teléfonos.
-- **64 fotos de 34 lugares** y portadas de los 5 municipios (incluido Pinal de Amoles), tomadas de **Wikimedia Commons** con licencias libres
+- **80 fotos de 40 lugares** y portadas de los 5 municipios, tomadas de **Wikimedia Commons** con licencias libres
   (Creative Commons o dominio público). Cada foto muestra su autor y licencia, y la lista completa está en
   `/acerca#creditos`.
 
@@ -28,9 +31,9 @@ Incluye los municipios de **Jalpan de Serra**, **Arroyo Seco**, **Landa de Matam
 |---|---|---|
 | Inicio | `/` | Buscador, cifras generales, municipios, categorías, "Imperdibles", rutas sugeridas y mapa 3D de la región |
 | Explorar | `/explorar` | Filtros por municipio y categoría, búsqueda, orden y mapa lateral. Ejemplo: `/explorar?m=JAL&cat=Natural&q=rio&orden=nombre` |
-| Municipio | `/municipio/JAL` | Portada del municipio (cifras, imperdibles, clima y rutas que pasan por ahí) y su inventario completo con filtros. `/municipio/PIN` muestra "Próximamente" |
+| Municipio | `/municipio/JAL` | Portada del municipio (cifras, imperdibles, clima y rutas que pasan por ahí) y su inventario completo con filtros. |
 | Ficha | `/lugar/JAL-010` | Galería de fotos con visor a pantalla completa, descripción, datos útiles, dirección, teléfono, horario, costo, calificación, mapa, clima en vivo, rutas de las que forma parte, "También en el municipio" y "Cerca de aquí" (lugares más cercanos con su distancia) |
-| Rutas | `/rutas` | 5 recorridos sugeridos (las cinco misiones, ríos de Arroyo Seco, Jalpan a pie, Landa y San Joaquín) en un mapa, más las rutas comunitarias de Jalpan |
+| Rutas | `/rutas` | 6 recorridos sugeridos (las cinco misiones, ríos de Arroyo Seco, Jalpan a pie, Landa, San Joaquín y Pinal de Amoles) en un mapa, más las rutas comunitarias de Jalpan |
 | Detalle de ruta | `/rutas/cinco-misiones` | Trazo real por carretera, paradas en orden con distancia y tiempo entre ellas, clima del punto de salida y botón para abrir la ruta en Google Maps |
 | Mapa 3D | `/mapa` | Mapa con el relieve real de la sierra e imagen satelital. Filtros por categoría y municipio, búsqueda y "recorrido automático" que vuela de un lugar a otro. `/mapa?lugar=JAL-012` abre directo en un lugar |
 | Mis lugares | `/mis-lugares` | Los lugares que guardaste con ♡, con su propio mapa 3D y **"Mi ruta"**: los ordena del más cercano al siguiente y abre el recorrido en Google Maps. Se guardan en tu navegador, sin cuenta |
@@ -57,7 +60,7 @@ Documentación y probador en vivo: **[/backend](https://brujula-serrana.vercel.a
   mongosh "mongodb://localhost:27017" base-de-datos/sierra_gorda.mongodb.js
   ```
 - **Modelo de datos, validación e índices:** [`base-de-datos/README.md`](base-de-datos/README.md).
-- **Colecciones:** `municipios` (5), `lugares` (111), `rutas` (5) y `sugerencias`.
+- **Colecciones:** `municipios` (5), `lugares` (139), `rutas` (6) y `sugerencias`.
 
 ### API REST
 
@@ -182,7 +185,7 @@ Para actualizar el sitio basta con hacer `git push` a la rama `main`.
 - Tomar fotografías propias de los lugares que aún no tienen (hoteles, restaurantes y rutas).
 - Afinar las coordenadas que hoy usan el centro de la localidad (tomadas de OpenStreetMap, Wikidata o GeoNames)
   y ubicar los 16 lugares que aún no tienen un punto claro (rutas con varias comunidades o "todo el municipio").
-- Completar los restaurantes de Landa de Matamoros e iniciar Pinal de Amoles.
+- Completar los restaurantes de Landa de Matamoros y de Pinal de Amoles.
 
 ---
 

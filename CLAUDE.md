@@ -3,7 +3,7 @@
 Plataforma web escolar que muestra el inventario turístico (atractivos naturales, misiones,
 hotelería, restaurantes, prestadores de servicios, rutas y otros) de los municipios de la
 Sierra Gorda: Jalpan de Serra, Arroyo Seco, Landa de Matamoros y San Joaquín
-(Pinal de Amoles queda "Próximamente"). Se entrega al profesor como un link publicado + repositorio de GitHub.
+y Pinal de Amoles (agregado el 2026-12-02 con 28 lugares PIN-001…PIN-028 de pinaldeamoles.travel y queretaro.travel). Se entrega al profesor como un link publicado + repositorio de GitHub.
 
 Responde siempre en español. El usuario es estudiante: explica cada paso en lenguaje sencillo
 y dile exactamente qué comando correr o qué botón presionar.
@@ -27,7 +27,7 @@ y dile exactamente qué comando correr o qué botón presionar.
 - Fotos: `lugares.fotos` = [{url, miniatura, ancho, alto, credito, licencia, pagina, fuente}] de Wikimedia Commons
   (licencias libres, revisadas a mano). `municipios.imagen` + `imagen_credito`. No usar fotos de otro lugar.
 - `municipios.json`: 5 municipios {nombre, estado, prefijo (JAL, ARS, LAN, SJO, PIN), lema, imagen}.
-- `lugares.json`: 111 lugares. Campos: codigo (único, ej. JAL-010), municipio (prefijo), categoria
+- `lugares.json`: 139 lugares. Campos: codigo (único, ej. JAL-010), municipio (prefijo), categoria
   (Natural, Misión, Hotelería, Restaurante, Prestador de servicios, Ruta turística, Otro), subcategoria,
   nombre, localidad, descripcion, datos_utiles, direccion, telefono, horario, costo, entrada_gratuita (1/0/null),
   calificacion_google, num_resenas, latitud, longitud, precision_coord (exacta, aproximada, localidad,

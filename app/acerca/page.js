@@ -114,7 +114,7 @@ export default async function Acerca() {
           <li>Verificar en campo horarios, costos y teléfonos de los lugares marcados “Por verificar”.</li>
           <li>Tomar fotografías propias de los lugares que aún no tienen (hoteles, restaurantes, rutas).</li>
           <li>Afinar coordenadas de los lugares que hoy usan el centro de la localidad.</li>
-          <li>Completar restaurantes de Landa de Matamoros e iniciar Pinal de Amoles.</li>
+          <li>Completar los restaurantes de Landa de Matamoros y de Pinal de Amoles.</li>
         </ul>
       </section>
 
