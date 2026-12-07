@@ -4,7 +4,7 @@ import { URL_SITIO } from "@/lib/sitio";
 
 export default async function sitemap() {
   const [municipios, lugares, rutas] = await Promise.all([getMunicipios(), getLugares(), getRutas()]);
-  const fijas = ["", "/explorar", "/rutas", "/mapa", "/acerca", "/autores"].map((ruta) => ({
+  const fijas = ["", "/explorar", "/rutas", "/mapa", "/acerca", "/autores", "/base-de-datos"].map((ruta) => ({
     url: `${URL_SITIO}${ruta}`,
     changeFrequency: "weekly",
     priority: ruta === "" ? 1 : 0.8,

@@ -147,7 +147,10 @@ export default async function Backend() {
           permitidos. Por ejemplo, el código debe verse como <code>JAL-010</code> y la categoría debe ser una de las 7.
         </p>
         <div className="botones-bd">
-          <a className="boton" href={ARCHIVO("base-de-datos/sierra_gorda.mongodb.js")} target="_blank" rel="noopener noreferrer">
+          <Link className="boton" href="/base-de-datos">
+            🍃 Ver la base en vivo (panel)
+          </Link>
+          <a className="boton boton-sec" href={ARCHIVO("base-de-datos/sierra_gorda.mongodb.js")} target="_blank" rel="noopener noreferrer">
             📄 Script de la base (sierra_gorda.mongodb.js)
           </a>
           <a className="boton boton-sec" href={ARCHIVO("base-de-datos/esquemas.js")} target="_blank" rel="noopener noreferrer">

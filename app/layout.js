@@ -41,7 +41,7 @@ export default async function RootLayout({ children }) {
               <strong>{NOMBRE_SITIO}</strong> · {SUBTITULO_SITIO}
             </p>
             <p className="pie-enlaces">
-              <Link href="/backend">Backend y servicios</Link> · <a href="/api">API</a> ·{" "}
+              <Link href="/backend">Backend y servicios</Link> · <Link href="/base-de-datos">Base de datos</Link> ·<a href="/api">API</a> ·{" "}
               <Link href="/acerca">Acerca del proyecto</Link> · <Link href="/autores">Autores</Link>
             </p>
             <p className="pie-nota">
