@@ -4,6 +4,10 @@
 
 🔗 **Sitio publicado:** https://brujula-serrana.vercel.app
 
+🍃 **Base de datos en vivo:** https://brujula-serrana.vercel.app/base-de-datos
+
+**Autor:** Aldemar Ferrusca Fortanel · **Asignatura:** Base de Datos en la Nube · **Profesor:** Juan Ibarra Pérez
+
 Plataforma web escolar que reúne en un solo lugar el inventario turístico de la Sierra Gorda de Querétaro:
 atractivos naturales, misiones franciscanas, hotelería, restaurantes, prestadores de servicios, rutas turísticas
 y otros sitios de interés.
@@ -39,6 +43,8 @@ Incluye los cinco municipios de la Sierra Gorda: **Jalpan de Serra**, **Arroyo S
 | Mis lugares | `/mis-lugares` | Los lugares que guardaste con ♡, con su propio mapa 3D y **"Mi ruta"**: los ordena del más cercano al siguiente y abre el recorrido en Google Maps. Se guardan en tu navegador, sin cuenta |
 | Acerca | `/acerca` | Objetivo, cómo está construido, avance del inventario por municipio y créditos de las fotos |
 | Backend y servicios | `/backend` | Arquitectura, servicios en la nube, colecciones de la base, endpoints de la API y un probador en vivo |
+| Base de datos | `/base-de-datos` | Panel en vivo de MongoDB Atlas: conexión, espacio usado del plan M0, colecciones con sus índices y reglas de validación, un documento real de cada una y 6 consultas que se ejecutan con un clic (con su plan de ejecución: si usó un índice o revisó toda la colección) |
+| Autores | `/autores` | Semblanza del autor y profesor de la asignatura Base de Datos en la Nube |
 
 **Otros detalles:**
 - Animaciones: montañas en movimiento en la portada, contadores, secciones que aparecen al hacer scroll y efectos al pasar el mouse. Se desactivan si el sistema pide "reducir movimiento".
@@ -76,6 +82,7 @@ Documentación y probador en vivo: **[/backend](https://brujula-serrana.vercel.a
 | GET | `/api/rutas/{id}` | Una ruta con sus paradas y lugares |
 | GET | `/api/cerca?lat=&lng=` | Lugares más cercanos a un punto, con su distancia |
 | GET | `/api/estadisticas` | Cifras del inventario (agregaciones de MongoDB) |
+| GET | `/api/panel` | Estado de la base en vivo (conexión, tamaño, colecciones, índices, validación). Con `?consulta=por-codigo` ejecuta una consulta de ejemplo y devuelve su plan (`explain`) |
 | POST | `/api/sugerencias` | Guarda una sugerencia de corrección `{ codigo, campo, mensaje }` |
 
 Ejemplo: `/api/lugares?municipio=ARS&categoria=Natural&orden=calificacion&limite=5`
@@ -118,7 +125,7 @@ y se migró a MongoDB, porque las fotos y las paradas de las rutas encajan mejor
 ## Estructura del proyecto
 
 ```
-app/                  Páginas (Inicio, Explorar, Municipio, Ficha, Rutas, Mapa 3D, Mis lugares, Acerca, 404) y estilos
+app/                  Páginas (Inicio, Explorar, Municipio, Ficha, Rutas, Mapa 3D, Mis lugares, Acerca, Backend, Base de datos, Autores, 404) y estilos
 components/           Piezas reutilizables: tarjeta, mapa, menú, logo, vista de Explorar
 app/api/              Backend: API REST (municipios, lugares, rutas, cerca, estadísticas, sugerencias)
 base-de-datos/        Script completo de la base para mongosh, reglas de validación y modelo de datos
@@ -126,6 +133,8 @@ lib/mongodb.js        Conexión a MongoDB (un solo cliente reutilizado)
 lib/api.js            Ayudantes de la API (respuestas, errores, validación)
 lib/datos.js          Lectura de datos con caché ("use cache")
 lib/categorias.js     Nombre del sitio, colores e íconos de las categorías
+lib/consultas-panel.js  Consultas de ejemplo del panel /base-de-datos (lista cerrada, solo lectura)
+lib/autores.js        Datos de la página Autores (semblanza y profesor)
 scripts/seed.js       Carga datos/*.json en MongoDB (colecciones municipios, lugares y rutas)
 scripts/calcular-rutas.js  Calcula el trazo de cada ruta con OSRM (necesita internet)
 scripts/generar-script-bd.js  Genera base-de-datos/sierra_gorda.mongodb.js a partir de los JSON
