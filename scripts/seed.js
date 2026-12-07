@@ -47,28 +47,51 @@ async function main() {
     await client.connect();
     const db = client.db(DB_NAME);
 
+    // Colecciones que ya existen y si tienen sus reglas de validación.
+    const info = await db.listCollections({}, { nameOnly: false }).toArray();
+    const existentes = new Set(info.map((c) => c.name));
+    const sinValidacion = Object.keys(ESQUEMAS).filter(
+      (n) => existentes.has(n) && !info.find((c) => c.name === n)?.options?.validator
+    );
+
     if (SOLO_SI_CAMBIO) {
       const [nm, nl, meta] = await Promise.all([
         db.collection("municipios").countDocuments(),
         db.collection("lugares").countDocuments(),
         db.collection("meta").findOne({ _id: "datos" }),
       ]);
-      if (nm === municipios.length && nl === lugares.length && meta?.huella === HUELLA) {
+      const alDia = nm === municipios.length && nl === lugares.length && meta?.huella === HUELLA;
+      if (alDia && sinValidacion.length === 0) {
         console.log(`✅ La base ya tiene ${nm} municipios y ${nl} lugares al día: no hace falta recargar.`);
         return;
       }
-      console.log(`La base tiene ${nm} municipios y ${nl} lugares, pero los JSON cambiaron; se recarga...`);
+      console.log(
+        alDia
+          ? `Faltan las reglas de validación en: ${sinValidacion.join(", ")}; se recarga...`
+          : `La base tiene ${nm} municipios y ${nl} lugares, pero los JSON cambiaron; se recarga...`
+      );
     }
 
     // 1) Crear cada colección con su validación (o actualizarla si ya existe).
-    const existentes = new Set((await db.listCollections({}, { nameOnly: true }).toArray()).map((c) => c.name));
     for (const [nombre, esquema] of Object.entries(ESQUEMAS)) {
       const validacion = { validator: { $jsonSchema: esquema }, validationLevel: "strict", validationAction: "error" };
       try {
         if (existentes.has(nombre)) await db.command({ collMod: nombre, ...validacion });
         else await db.createCollection(nombre, validacion);
       } catch (err) {
-        // Si el usuario de la base no tiene permiso para cambiar colecciones, seguimos sin validación.
+        // En Atlas, el usuario que crea la integración de Vercel puede no tener permiso de collMod.
+        // Como los datos de estas colecciones se vuelven a insertar abajo, la borramos y la creamos
+        // de nuevo ya con sus reglas. "sugerencias" NUNCA se borra (son datos de los visitantes).
+        if (nombre !== "sugerencias") {
+          try {
+            await db.collection(nombre).drop();
+            await db.createCollection(nombre, validacion);
+            console.log(`ℹ️  "${nombre}" se volvió a crear con sus reglas de validación.`);
+            continue;
+          } catch (err2) {
+            err = err2;
+          }
+        }
         console.warn(`⚠️  No se pudo aplicar la validación a "${nombre}": ${err.message}`);
       }
     }

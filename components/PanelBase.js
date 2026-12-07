@@ -242,7 +242,7 @@ export default function PanelBase({ consultas }) {
               <strong>
                 <code>{con.base}</code>
               </strong>
-              <span>MongoDB {con.version ?? ""}</span>
+              <span>MongoDB {con.version?.split("-")[0] ?? ""}</span>
             </div>
             <div className="caja panel-dato">
               <small>Tiempo de respuesta (ping)</small>
