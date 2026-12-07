@@ -42,7 +42,7 @@ export default async function RootLayout({ children }) {
             </p>
             <p className="pie-enlaces">
               <Link href="/backend">Backend y servicios</Link> · <a href="/api">API</a> ·{" "}
-              <Link href="/acerca">Acerca del proyecto</Link>
+              <Link href="/acerca">Acerca del proyecto</Link> · <Link href="/autores">Autores</Link>
             </p>
             <p className="pie-nota">
               La información marcada como “Por verificar” está pendiente de confirmación en campo. Mapas ©

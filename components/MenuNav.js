@@ -50,6 +50,9 @@ export default function MenuNav({ municipios }) {
         <Link href="/acerca" aria-current={actual("/acerca")}>
           Acerca del proyecto
         </Link>
+        <Link href="/autores" aria-current={actual("/autores")}>
+          Autores
+        </Link>
         <Link href="/mis-lugares" className="nav-favs" aria-current={actual("/mis-lugares")} title="Mis lugares">
           <span aria-hidden="true">♥</span>
           <span className="nav-favs-texto">Mis lugares</span>

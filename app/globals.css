@@ -221,6 +221,17 @@ h1,h2,h3{font-family:var(--serif);color:var(--tierra);line-height:1.15;margin:0 
 .medidor b{text-align:right;font-variant-numeric:tabular-nums}
 .texto-proyecto{font-size:1.05rem}.texto-proyecto>*{max-width:70ch}
 .texto-proyecto li{margin:.3rem 0}
+/* Página de autores */
+.autores{display:grid;gap:1.2rem}
+.autor{display:grid;grid-template-columns:130px minmax(0,1fr);gap:1.4rem;align-items:start;padding:1.5rem;border-top:4px solid var(--ocre)}
+.autor.profesor{border-top-color:var(--turquesa,#1f8a83);max-width:760px}
+.autor h3{margin:0 0 .2rem;font-size:1.35rem}
+.autor p{margin:.5rem 0;max-width:70ch}
+.autor-rol{color:var(--suave);font-size:.9rem;margin:0!important}
+.autor-foto{width:130px;height:130px;border-radius:50%;object-fit:cover;display:block}
+.autor-iniciales{display:grid;place-items:center;background:var(--tierra);color:#fff;font:700 2.4rem var(--serif)}
+.profesor .autor-iniciales{background:var(--turquesa,#1f8a83)}
+@media(max-width:600px){.autor{grid-template-columns:minmax(0,1fr)}.autor-foto{width:100px;height:100px}.autor-iniciales{font-size:1.9rem}}
 @media(max-width:700px){.avance-fila{grid-template-columns:minmax(0,1fr)}.medidor{grid-template-columns:90px minmax(0,1fr) 44px}}
 
 /* ===== Agregados para Brújula Serrana (Next.js) ===== */
